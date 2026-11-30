@@ -25,23 +25,34 @@ This setting applies to:
 - Comment submissions
 - Form submissions
 
-## Analytics Data Retention
+## Data Retention
 
-Automatically delete old pageview records to limit how long visitor data is retained.
+Every retention window lives in one place: **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#data-retention) → Data Retention**. The sweep runs with the scheduled cron and is not tied to a feature switch, so turning analytics, consent or comments off does not freeze the data they already collected.
 
-Go to **[Settings](../settings/) → [Analytics](../settings/analytics#data-retention)** and set the number of days after which pageview logs are automatically purged. The cleanup runs daily via the cron job.
+| Data | Default | What happens |
+|---|---|---|
+| Pageviews | 90 days (minimum 1) | Rows deleted |
+| Consent log | 365 days (minimum 30) | Rows deleted |
+| Approved and pending comments | Off | Author name, email, IP and website removed; the text stays in the thread |
+| Spam and trashed comments | Off | Rows deleted |
+| Form submissions | Off | Rows deleted |
+| Abandoned carts | Off | Rows not touched within the window are deleted |
+| Withdrawal requests | Off | Rows deleted; keep at least the limitation period for consumer claims |
 
-Set to `0` to disable automatic purging.
+`0` keeps that data type indefinitely. Cleanup is a scheduled task: if cron is disabled, the records stay in the database until it is enabled again.
+
+**Run Retention Now** (top right of the Data Retention card) runs the same sweep once, immediately, using the saved windows — it never applies values you have typed but not saved yet. A short summary of what was removed or anonymized appears as a flash message at the top of the page. Orders and invoices are never deleted automatically, newsletter unsubscribe records are kept as a suppression list, and revisions, backups and application logs follow their own manual policies.
 
 ## Cookie Consent Banner
 
 Vale includes a customisable cookie consent banner displayed to new visitors.
 
-Configure it in **[Settings](../settings/) → [General](../settings/general) → Cookie Consent**:
+Configure it in **[Settings](../settings/) → [Privacy & Security](../settings/privacy) → Cookie Consent**:
 - **Enabled/Disabled** toggle
 - Banner message text
 - Accept button label
-- Consent is stored in `localStorage`; no cookie is written until consent is given
+- Consent is stored in the first-party `vl_consent` cookie (180 days); nothing is written until the visitor makes a choice
+- Decisions are logged server-side; configure how long in **Privacy & Security → Cookie Consent → Consent Log Retention (days)**
 
 ## Double Opt-In for Newsletter
 
@@ -68,10 +79,14 @@ Go to **[Settings](../settings/) → [Privacy & Security](../settings/privacy)**
 
 When a user deletes their account:
 1. Profile information is anonymized and addresses cleared.
-2. Comments are anonymized; the email address is preserved for record continuity.
+2. Comments keep their text and email address for record continuity, while the author name, IP address and website are removed.
 3. Active subscriptions are cancelled at the payment gateway.
 4. Newsletter subscription is set to "unsubscribed".
 5. Order history is preserved but unlinked from the account.
+
+::: info
+Keeping the comment text and email is deliberate: the content stays readable in existing threads and remains available if a comment is later needed to establish, exercise or defend a legal claim (GDPR Art. 17(3)(e)). Document this retention in your privacy policy and delete it once the limitation period has passed. Order records carry the same legal-claims and tax-accounting basis; their billing data is not erased by account deletion.
+:::
 
 ### Admin Actions
 
@@ -85,7 +100,7 @@ Admins can manage user accounts from **Users** in the admin panel. Each user row
 
 #### Anonymize
 
-The **Anonymize** action performs a GDPR-compliant soft deletion: profile and comments are anonymized with the email preserved, subscriptions are cancelled at the gateway, newsletter is unsubscribed, and orders are preserved but unlinked.
+The **Anonymize** action performs a privacy-preserving soft deletion: the profile and comment author details are anonymized, the email is preserved for record continuity and legal claims, subscriptions are cancelled at the gateway, the newsletter is unsubscribed, and orders are preserved but unlinked.
 
 #### Delete
 
@@ -101,7 +116,7 @@ Admins can select multiple users and apply **Activate**, **Deactivate**, or **An
 
 ## Data Portability & Export
 
-Vale can export user data as JSON for GDPR data portability requests. This covers profile details, orders, subscriptions, comments, and newsletter subscriptions.
+Vale can export user data as JSON for GDPR data portability requests. The user download covers profile details, addresses, every order, the active subscription, comments, form submissions, consent records, withdrawal requests and the newsletter subscription. Orders are read in pages, so the export is not capped at a fixed number of records.
 
 For full site migration (all content, users, products, orders, settings, etc.) between Vale instances, use the **Export/Import** tools in **[Settings](../settings/) → [Maintenance](../settings/maintenance) → [Data Export / Import](../settings/maintenance#data)** or the [CLI commands](./cli/import-export#export) (`php vale export` / `php vale import`).
 
@@ -114,10 +129,13 @@ Go to **[Settings](../settings/) → [Privacy & Security](../settings/privacy)**
 ### Admin Export
 
 Admins can export any user's data from the admin panel without logging in as that user. The export includes:
-- Profile information
+- Profile information and addresses
 - Orders with billing and shipping details
 - Active subscriptions
 - Comments
+- Form submissions matched by email
+- Consent records linked to the account
+- Withdrawal requests matched by email or order
 - Newsletter subscriber records
 
 Sensitive fields such as payment tokens, transaction IDs, and internal identifiers are automatically removed from exports.

@@ -44,7 +44,7 @@ When IP2Location is selected, the panel shows:
 
 ## Data Retention
 
-- **Pageview retention (days)**: Pageview logs older than this many days are automatically deleted by cron. Default: 90 days. A warning suggests enabling cron in **Maintenance → Scheduled Tasks** if it is disabled.
+Pageview retention is configured with the other retention windows in **[Legal & Compliance → Data Retention](./compliance#data-retention)**: pageview logs older than the chosen number of days are deleted by cron. Default: 90 days, minimum: 1 day. If cron is disabled, old rows stay in the database.
 
 ::: tip SEE ALSO
 - [Privacy & Security settings](./privacy) for IP address collection mode.

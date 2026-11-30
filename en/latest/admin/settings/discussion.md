@@ -55,6 +55,8 @@ Select **Facebook** and enter your **Facebook App ID**. You can generate one fro
 Star ratings and product reviews are configured under **[E-Commerce](./ecommerce/) → [Product](./ecommerce/product#product)**.
 :::
 
+Comment retention is configured in **[Legal & Compliance → Data Retention](./compliance#data-retention)**: approved and pending comments can be anonymized after a chosen period, while spam and trashed comments can be deleted.
+
 ::: tip SEE ALSO
 - Manage pending [Comments](../content/comments).
 - Set per-content comment rules in the [Page Editor](../content/pages).

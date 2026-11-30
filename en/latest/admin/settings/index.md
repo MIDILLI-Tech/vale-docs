@@ -45,7 +45,7 @@ Explore the detailed documentation for each settings category:
 - **[SEO](./seo)**: Search engine visibility, redirects, AI crawler control, and verification.
 - **[Mail](./mail)**: Mail setup, email templates, email notifications, and mail logs.
 - **[Privacy & Security](./privacy)**: IP collection mode, captcha API keys, GDPR settings and the consent banner, organized in sub-tabs.
-- **[Legal & Compliance](./compliance)**: Country profile, policy pages, online withdrawal, unit price, product safety, age restrictions and verified reviews.
+- **[Legal & Compliance](./compliance)**: Country profile, policy pages, data retention, online withdrawal, unit price, product safety, age restrictions and verified reviews.
 - **[Cookie Consent](./consent)**: What the accept / reject banner does, which code is gated, banner text and the consent log.
 - **[Analytics](./analytics)**: Pageview tracking, geolocation, exclusions, and data retention.
 - **[Maintenance](./maintenance)**: Software updates, data export/import, cron, cache, media, and database optimization.

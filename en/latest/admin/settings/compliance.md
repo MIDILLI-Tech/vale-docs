@@ -2,6 +2,8 @@
 
 The **Legal & Compliance** tab collects the legal checklist, the policy pages and the consumer-rights features of your store. It is a top-level Settings tab, separate from E-Commerce, so it stays one click away whether or not the shop is enabled.
 
+The tab is split into three sub-tabs: **Legal & Compliance Profile**, **Legal Pages** and **Data Retention**.
+
 ::: warning NOT LEGAL ADVICE
 The profile reports what is commonly expected where you operate and whether a page or setting is configured. It never states that your store is legally compliant. Confirm your documents and processes with a qualified adviser.
 :::
@@ -128,6 +130,22 @@ A batch number is copied to each order item when the order is placed, so the lot
 ## Verified reviews
 
 **E-Commerce → Product → Reviews → Only allow verified buyers to review** restricts reviews to customers who bought the product and states this on the review form. The EU Omnibus, the UK Digital Markets, Competition and Consumers Act and the US FTC review rule expect verified reviews with a clear disclosure.
+
+## Data retention
+
+The **Data Retention** sub-tab sets how long each data type is kept. The cleanup runs with the scheduled cron and does not depend on the feature being switched on, so old pageviews or consent records are still purged after analytics or the consent banner is turned off.
+
+| Data | What happens |
+|------|--------------|
+| Pageviews | Deleted (default 90 days, minimum 1) |
+| Consent log | Deleted (default 365 days, minimum 30) |
+| Approved and pending comments | Author name, email, IP and website removed; the text stays in the thread |
+| Spam and trashed comments | Deleted |
+| Form submissions | Deleted |
+| Abandoned carts | Records not touched within the window are deleted |
+| Withdrawal requests | Deleted; keep at least the limitation period for consumer claims |
+
+`0` keeps a data type indefinitely. Rows for a disabled module are hidden and their stored value is preserved. Orders and invoices are never deleted automatically; newsletter unsubscribe records stay as a suppression list. See [GDPR & Privacy](../system/gdpr#data-retention) for the full inventory.
 
 ## US privacy opt-out
 

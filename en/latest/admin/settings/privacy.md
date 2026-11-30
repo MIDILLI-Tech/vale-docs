@@ -60,10 +60,12 @@ Each provider shows a green **Configured** badge when keys are saved, or a red w
 
 ## Administrative Data Export
 
-Export all known data associated with an email address (orders, newsletter subscriptions, profile) as JSON. Enter the email and click **Export JSON** to download.
+Export all known data associated with an email address as JSON. Enter the email and click **Export JSON** to download. The export includes the profile and addresses, orders, the active subscription, comments, form submissions, consent records, withdrawal requests and the newsletter subscription.
+
+The logged-in user's **Download Data** button uses the same scope. Orders are paginated, so no order is left out of the file.
 
 ::: tip SEE ALSO
 - Configure captcha per-section in [Registration](./registration), [Discussion](./discussion), and [E-Commerce](./ecommerce/).
-- Set pageview retention in [Analytics → Data Retention](./analytics#data-retention).
+- Set pageview, consent, comment, form and shop retention in [Legal & Compliance → Data Retention](./compliance#data-retention).
 - [GDPR & Privacy](../system/gdpr) overview.
 :::

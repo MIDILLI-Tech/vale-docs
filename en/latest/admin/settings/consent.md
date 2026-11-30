@@ -68,9 +68,11 @@ With the same switch on, Vale honours the browser's **Global Privacy Control** s
 ## Version and log
 
 - **Consent Version** — change it whenever the wording or the categories change. Every visitor is asked again, because the old decision no longer covers the new policy.
-- **Consent Log Retention (days)** — how long decisions are kept (default 365, minimum 30). Old rows are removed automatically by the scheduled cron.
+- **Consent Log Retention (days)** — configured in **[Legal & Compliance → Data Retention](./compliance#data-retention)**. Default 365, minimum 30; old rows are removed automatically by the scheduled cron.
 
 The log stores the anonymous consent id from the visitor's cookie, the action (grant, update, revoke), the accepted categories, the policy version, the optional user id and the timestamp. No IP address, no user agent.
+
+The decision itself lives in the first-party `vl_consent` cookie for 180 days. Clearing cookies or using a private window means the visitor is asked again. The retention sweep runs with the scheduled cron even if the banner is switched off later.
 
 ## Before you go live
 
