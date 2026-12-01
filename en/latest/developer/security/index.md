@@ -304,7 +304,7 @@ Vale sends these HTTP security headers on every response via `SecurityHeadersMid
 
 | Header | Value | Notes |
 |---|---|---|
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https: blob:; font-src 'self' data: https:; connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'` | `unsafe-eval` and `unsafe-inline` are required for Alpine.js expression evaluation |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'nonce-…' 'unsafe-eval' <captcha> <stripe>; script-src-attr 'unsafe-inline'; …; frame-src 'self' <embeds> <captcha> <stripe>; form-action 'self' <app origin> <gateway checkout origins>` | `unsafe-eval` is required for Alpine.js expression evaluation; `script-src-attr 'unsafe-inline'` allows inline `onclick`-style handlers; the captcha, embed and payment origins come from `config/reference-data.php` |
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | Sent only when the request is over HTTPS (direct or via `X-Forwarded-Proto`) |
 | `X-Frame-Options` | `SAMEORIGIN` | Prevents clickjacking |
 | `X-Content-Type-Options` | `nosniff` | Prevents MIME-type sniffing |
@@ -315,6 +315,11 @@ Vale sends these HTTP security headers on every response via `SecurityHeadersMid
 ::: tip Developer Note
 The CSP includes `https:` in `script-src` and `style-src`, allowing any HTTPS origin. When adding third-party CDN scripts or styles in custom themes/plugins, they will pass this rule. For tighter security, replace `https:` with specific domains (e.g. `https://cdn.jsdelivr.net`) once the set of external sources is finalised.
 :::
+
+::: warning Payment handoffs need a `form-action` entry
+Checkout submits a form to Vale, and the response is a `302` redirect to the provider hosted page. Browsers apply `form-action` to that redirect hop, so the provider checkout origin must be listed in `payment_api.<provider>.checkout_src` in `config/reference-data.php` — Stripe: `https://checkout.stripe.com`, PayPal: `https://www.paypal.com https://www.sandbox.paypal.com`. A missing entry blocks the shopper submit with "Sending form data to … violates … form-action" in the console.
+:::
+
 
 ### Proxy & Trusted Proxies
 
