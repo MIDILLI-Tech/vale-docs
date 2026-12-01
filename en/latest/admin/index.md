@@ -13,6 +13,7 @@ If you can't find what you're looking for, use the search bar above. Alternative
 Whether you are managing content via the graphical admin dashboard or performing system maintenance tasks via CLI, the Admin Guide covers everything you need:
 
 ### For Site & Store Administrators
+- **[Admin Sidebar](./navigation)**: Hide, resize, shrink to an icon bar, and reorder the admin navigation.
 - **[Manage Content](./content/)**: Create and edit blog posts, pages, custom content types, revisions, and media.
 - **[Run Your Shop](./ecommerce/)**: Manage products, orders, coupons, product feeds, checkout, memberships, and abandoned carts.
 - **[Marketing](./marketing/)**: Handle newsletter campaigns, visual automations, analytics, and advertising.
@@ -40,7 +41,7 @@ The Dashboard gives you a quick overview of your site at a glance:
 - Clicking a shortcut jumps straight to its create form. **New User**, **New Subscriber**, and **New Coupon** open the related page with the create dialog already expanded, with no extra clicks.
 - Use **Manage** to drag actions into your preferred order (**Save Order**) or hide actions you rarely use with the eye toggle. Hidden actions disappear from the top-right user menu but stay on the dashboard (dimmed while managing) so you can restore them anytime.
 - The same actions appear in the **Quick Actions** section of the top-right user menu, below **Settings**. The saved order applies to every administrator; the hidden list is remembered in your browser.
-- **Sidebar order**: scroll to the bottom of the admin sidebar and click **Reorder**, drag entries into your preferred order, then click **Save Order**. **Reset Order** restores the default. Inside a group, items can be reordered within that group only. The order is stored site-wide and applies to every administrator; [plugin entries](./system/plugins#sidebar-visibility-and-order) follow the same rules.
+- **Sidebar order**: scroll to the bottom of the admin sidebar and click **Reorder**, drag entries into your preferred order, then click **Save Order**. See [Admin Sidebar](./navigation) for the order rules, the resize handle and the icon bar.
 
 ![Admin Dashboard Placeholder](https://via.placeholder.com/800x400?text=Admin+Dashboard)
 

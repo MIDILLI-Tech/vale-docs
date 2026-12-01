@@ -54,6 +54,7 @@ When **multi-language content** is enabled (see [Content Settings](./content#mul
 - **Minimal**: The tightest layout, useful on smaller screens or when working through long lists.
 
 Only the admin panel is affected — the storefront and the block editor's toolbar keep their own sizes.
+A denser density also narrows the default width of the [admin sidebar](../navigation#resize-the-sidebar), so it matches the smaller text and spacing.
 
 ## Maintenance
 
