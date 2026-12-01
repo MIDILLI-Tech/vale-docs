@@ -68,6 +68,8 @@ Enable **Online withdrawal function** to publish a withdrawal page for customers
 - When the email matches the order's billing address, the declaration is linked to the order automatically. A declaration with an unmatched email is still recorded, without the order link.
 - The customer receives a confirmation email with a unique reference; the shop receives a notification with a link to the declaration.
 - Declarations are listed under **Orders → Withdrawals** and can be searched by reference, order, name or email. Statuses: **Pending**, **Accepted**, **Rejected**, **Completed**. Open a declaration to change its status and keep an internal note.
+- The order itself keeps its own status: an order can be shipped and withdrawn at the same time. The order page shows a **Withdrawal declared for this order** banner with the reference, date and status, linking straight to the declaration.
+- The shop receives an email for every declaration (**New withdrawal request**) at the address set under **Settings → General → Site → Admin email**, falling back to the mail sender address when none is set.
 - **Who pays the return shipping?** is shown on the checkout and withdrawal pages. EU consumer law requires telling customers before they order who pays for returning the goods.
 
 ### Digital withdrawal waiver
