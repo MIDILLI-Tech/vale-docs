@@ -56,6 +56,8 @@ Payments recorded through memberships appear in the normal [Orders](./orders) li
 
 Logged-in customers manage their own subscriptions from the [account area](./account): current plan, billing history, cancel/reactivate actions, and GDPR-safe account deletion that preserves order records.
 
+When **Settings → Legal & Compliance → Online cancellation button** is on, customers can also cancel without signing in: the public **Cancel contracts here** page takes the subscription order number and the order email, cancels the agreement the same way the account page does, and shows a printable confirmation plus an email. See [Legal & Compliance](../settings/compliance#online-cancellation-button).
+
 ::: tip SEE ALSO
 - [Settings](../settings/) → [Membership](../settings/membership): enable the feature, choose pages, configure gating messages.
 - [Automations](../marketing/automations): enroll members into welcome sequences via their plan tag.

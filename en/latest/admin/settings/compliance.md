@@ -63,7 +63,7 @@ Under **Legal Pages**, the **Footer menu** card reports whether a footer menu ex
 
 Enable **Online withdrawal function** to publish a withdrawal page for customers. This requires E-Commerce to be enabled.
 
-- The public page is linked from the checkout (**Right of withdrawal**) and from order confirmation emails; the panel's **Open the withdrawal page** link opens it directly.
+- The public page is linked from the checkout (**Right of withdrawal**) and from order confirmation emails — the email states the withdrawal period and adds a **Withdraw this order online** link that arrives with the order number already filled in; the panel's **Open the withdrawal page** link opens it directly.
 - A customer enters the order number and email address from the order confirmation, optionally a name, the items concerned and a reason, and confirms the declaration.
 - When the email matches the order's billing address, the declaration is linked to the order automatically. A declaration with an unmatched email is still recorded, without the order link.
 - The customer receives a confirmation email with a unique reference; the shop receives a notification with a link to the declaration.
@@ -73,6 +73,20 @@ Enable **Online withdrawal function** to publish a withdrawal page for customers
 ### Digital withdrawal waiver
 
 When **Digital withdrawal waiver** is on, a **Digital withdrawal waiver** switch appears in the product editor for digital content. At checkout, an order containing such a product requires the customer to agree that the download starts immediately and that the withdrawal right ends with it. The period shown comes from **E-Commerce → Product → Cancellation & Refund Settings**.
+
+## Online cancellation button
+
+Enable **Online cancellation button** to publish a page where customers cancel a subscription without signing in. It requires Memberships (subscriptions) to be enabled and works independently of the withdrawal function.
+
+- The page is served at `/cancel-contract`, labelled **Cancel contracts here**, and is linked from the membership plans page, the account subscription page and the footer Legal column — the label is the one German law prescribes for the cancellation button (§312k BGB for consumer contracts with ongoing obligations).
+- The customer enters the subscription order number (for example `SUB-1A2B3C4D`) and the email address used for the order. A declaration is only accepted when both match the stored order, so nobody can cancel another customer's subscription.
+- The cancellation runs through the same path as **Account → Subscription → Cancel Subscription**: Stripe agreements end at the period end, PayPal agreements terminate immediately, and the subscription keeps its status until the provider confirms it.
+- The confirmation page shows the contract, the reference, the date and time the declaration arrived and the date access ends, and can be printed or saved as PDF. The customer also receives the same details by email.
+- Submitting the form again for an already cancelled contract changes nothing and repeats the confirmation instead of cancelling twice.
+
+::: tip
+State the cancellation button in your terms and link the page from the footer. The panel's **Open the cancellation page** link opens the page directly.
+:::
 
 ## Warranty and guarantee
 
