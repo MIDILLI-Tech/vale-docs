@@ -2,7 +2,7 @@
 
 The **Legal & Compliance** tab collects the legal checklist, the policy pages and the consumer-rights features of your store. It is a top-level Settings tab, separate from E-Commerce, so it stays one click away whether or not the shop is enabled.
 
-The tab is split into six sub-tabs: **Legal & Compliance Profile**, **Cookie Consent**, **GDPR & Portability**, **IP Privacy**, **Legal Pages** and **Data Retention**.
+The tab is split into five sub-tabs: **Legal & Compliance Profile**, **Cookie Consent**, **Privacy & Data Rights**, **Legal Pages** and **Data Retention**.
 
 ::: warning NOT LEGAL ADVICE
 The profile reports what is commonly expected where you operate and whether a page or setting is configured. It never states that your store is legally compliant. Confirm your documents and processes with a qualified adviser.
@@ -167,7 +167,11 @@ The **Data Retention** sub-tab sets how long each data type is kept. The cleanup
 
 The accept / reject banner, its categories, the captcha gate and the consent log have their own page: [Cookie Consent](./consent). The switch here turns the banner on; everything else is configured there.
 
-## GDPR and Portability
+## Privacy and data rights
+
+The sub-tab is called **Privacy & Data Rights**, not GDPR, because the same switches serve the European GDPR and the access, deletion and portability rights US state privacy laws grant. Nothing on the tab depends on the country profile you selected.
+
+### User download and deletion
 
 - **Enable users to download their own data**: When enabled, users see a "Download Data" option in their account settings.
 - **Enable users to delete their own accounts**: When enabled, users see a "Delete My Account" option. The account and personal data will be anonymized.
@@ -178,9 +182,9 @@ Export all known data associated with an email address as JSON. Enter the email 
 
 The logged-in user's **Download Data** button uses the same scope. Orders are paginated, so no order is left out of the file.
 
-## IP address privacy
+### IP address privacy
 
-**Settings → Legal & Compliance → IP Privacy** controls how visitor IP addresses are stored in pageviews, comments, form submissions and withdrawal requests:
+**Settings → Legal & Compliance → Privacy & Data Rights → IP Collection Mode** controls how visitor IP addresses are stored in pageviews, comments, form submissions and withdrawal requests:
 
 | Mode | What is stored |
 |------|----------------|
@@ -191,6 +195,10 @@ The logged-in user's **Download Data** button uses the same scope. Orders are pa
 Masking is the shipped default, so a fresh install satisfies the checklist item without any action. It keeps fraud and rate-limit checks usable without keeping a full address. GDPR's data-minimisation principle (Art. 5(1)(c)) expects the least data needed for the purpose: storing full addresses is allowed when you need them (for example for abuse investigation), but pair it with a short window under [Data Retention](#data-retention). US state laws do not require masking; the same minimisation logic still applies to what you collect.
 
 The country profile lists **IP address privacy** as **recommended** in every region. When full addresses are stored on an EU, Germany/Austria or UK profile, **Open items** adds a warning that links straight to the setting.
+
+::: tip WHERE THE SETTING LIVES
+IP handling used to sit in its own **IP Privacy** sub-tab. The stored value is unchanged, so upgrading keeps your choice, and links or bookmarks that still point at the old sub-tab open **Privacy & Data Rights** instead.
+:::
 
 ## US privacy opt-out
 

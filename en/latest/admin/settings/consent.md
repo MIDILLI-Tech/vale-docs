@@ -93,7 +93,7 @@ The decision itself lives in the first-party `vl_consent` cookie for 180 days. C
 
 ::: tip SEE ALSO
 - [Security](./security) — captcha provider keys.
-- [Legal & Compliance](./compliance#gdpr-and-portability) — GDPR data download, account deletion and exports.
+- [Legal & Compliance](./compliance#privacy-and-data-rights) — data download, account deletion, IP handling and exports.
 - [Advanced](./advanced) — custom scripts, webhooks and API tokens.
 - [GDPR & Privacy](../system/gdpr) — data portability and erasure overview.
 :::

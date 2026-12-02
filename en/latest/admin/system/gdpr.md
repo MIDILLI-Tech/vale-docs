@@ -12,7 +12,7 @@ These tools help you implement privacy-respecting practices, but full legal comp
 
 Control how visitor IP addresses are stored across analytics, comments, and form submissions.
 
-Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#ip-address-privacy)** and choose one of three modes:
+Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#ip-address-privacy) → Privacy & Data Rights** and choose one of three modes:
 
 | Mode | Description |
 |---|---|
@@ -70,7 +70,7 @@ Vale provides two approaches for handling user accounts: **anonymization** (pres
 
 Logged-in users can delete their own account from **My Account → Manage Account**. This requires the **Enable users to delete their own accounts** setting to be enabled (it is by default).
 
-Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#gdpr-and-portability)** to configure:
+Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#privacy-and-data-rights)** to configure:
 
 | Setting | Description |
 |---|---|
@@ -122,7 +122,7 @@ For full site migration (all content, users, products, orders, settings, etc.) b
 
 ### Enabling Exports
 
-Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#gdpr-and-portability)** and enable **GDPR Download**. Once enabled:
+Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#privacy-and-data-rights)** and turn on **Enable users to download their own data**. Once enabled:
 - Users see a **Download Your Data** section in their profile.
 - The account page renames from **Delete Account** to **Manage Account**.
 
