@@ -236,10 +236,6 @@ const vitepressConfig = defineConfig({
                   link: "/en/latest/admin/installation"
                 },
                 {
-                  text: "Admin Sidebar",
-                  link: "/en/latest/admin/navigation"
-                },
-                {
                   text: "Content Management",
                   link: "/en/latest/admin/content/",
                   items: [
@@ -380,6 +376,10 @@ const vitepressConfig = defineConfig({
                       link: "/en/latest/admin/appearance/fonts"
                     }
                   ]
+                },
+                {
+                  text: "Admin Sidebar",
+                  link: "/en/latest/admin/navigation"
                 },
                 {
                   text: "Settings",
