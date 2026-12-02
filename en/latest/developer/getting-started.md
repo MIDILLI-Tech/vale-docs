@@ -142,7 +142,7 @@ php vale db:seed --demo
 - **Navigation menus**: Main Menu and Footer menus linked to pages and shop routes.
 - **Orders**: 5 sample orders with items, coupons, and different statuses.
 - **Forms**: A contact form with sample submissions.
-- **Newsletter**: Subscribers, campaigns, and automation sequences.
+- **Newsletter**: Subscribers, campaigns, and automations.
 - **Settings**: Enables e-commerce, multi-language content (`en,tr`), fallback originals, and the fallback content notice by default.
 
 If the relevant records already exist, the seeder skips them to avoid duplicates.
@@ -159,7 +159,7 @@ The seeded data is designed to exercise the most common storefront scenarios out
 - **Coupons**: `WELCOME10` (10% percent) and `SUMMER20` (€20 fixed with free shipping).
 - **Orders in different statuses**: Completed, processing, and pending orders, including a guest order and orders that applied a coupon.
 - **Membership-gated content**: Two sample posts carry `access_tags` (`bronze` / `gold`) and the Bronze & Gold membership plans seed matching tags, so you can test content gating by plan.
-- **Newsletter A/B campaign & automation**: A draft A/B-tested campaign (variation B) with tracking and a weekly recurrence, plus a *Welcome Onboarding Series* automation sequence.
+- **Newsletter A/B campaign & automation**: A draft A/B-tested campaign (variation B) with tracking and a weekly recurrence, plus a *Welcome Onboarding Series* automation.
 - **Multi-language demo**: `en,tr` content languages are enabled with original-fallback, so you can test the fallback notice and untranslated-content behavior.
 
 ## Next Steps
