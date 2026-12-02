@@ -45,13 +45,13 @@ Apply captcha protection to login and registration forms independently:
 |--------|-------------|
 | **None** | No captcha |
 | **Math question** | Simple arithmetic, no API key needed |
-| **hCaptcha** | Requires API keys in [Privacy & Security settings](./privacy) |
-| **Google reCAPTCHA v3** | Requires API keys in Privacy & Security settings |
-| **Cloudflare Turnstile** | Requires API keys in Privacy & Security settings |
+| **hCaptcha** | Requires API keys in [Security settings](./security) |
+| **Google reCAPTCHA v3** | Requires API keys in Security settings |
+| **Cloudflare Turnstile** | Requires API keys in Security settings |
 | **Honeypot** | Hidden field, catches automated bots |
 
 ::: warning
-If a captcha type requiring API keys is selected but not yet configured, a warning is shown. Configure keys in **Privacy & Security → Captcha API Keys**.
+If a captcha type requiring API keys is selected but not yet configured, a warning is shown. Configure keys in **Security → Captcha**.
 :::
 
 ## Two-Factor Authentication
@@ -89,7 +89,7 @@ Images are cropped to a square and re-encoded when they are stored, which strips
 See [Users & Roles → Profile Pictures](../users#profile-pictures) for the user-facing workflow.
 
 ::: tip SEE ALSO
-- Configure captcha API keys in [Privacy & Security settings](./privacy).
+- Configure captcha API keys in [Security settings](./security).
 - Manage user [Roles & Permissions](../users#roles-permissions).
 - View the [Users](../users) list.
 :::

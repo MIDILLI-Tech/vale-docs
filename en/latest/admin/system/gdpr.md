@@ -12,7 +12,7 @@ These tools help you implement privacy-respecting practices, but full legal comp
 
 Control how visitor IP addresses are stored across analytics, comments, and form submissions.
 
-Go to **[Settings](../settings/) → [Privacy & Security](../settings/privacy#ip-address-privacy)** and choose one of three modes:
+Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#ip-address-privacy)** and choose one of three modes:
 
 | Mode | Description |
 |---|---|
@@ -47,12 +47,12 @@ Every retention window lives in one place: **[Settings](../settings/) → [Legal
 
 Vale includes a customisable cookie consent banner displayed to new visitors.
 
-Configure it in **[Settings](../settings/) → [Privacy & Security](../settings/privacy) → Cookie Consent**:
+Configure it in **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#cookie-consent) → Cookie Consent**:
 - **Enabled/Disabled** toggle
 - Banner message text
 - Accept button label
 - Consent is stored in the first-party `vl_consent` cookie (180 days); nothing is written until the visitor makes a choice
-- Decisions are logged server-side; configure how long in **Privacy & Security → Cookie Consent → Consent Log Retention (days)**
+- Decisions are logged server-side; configure how long in **Legal & Compliance → Data Retention → Consent Log**
 
 ## Double Opt-In for Newsletter
 
@@ -70,7 +70,7 @@ Vale provides two approaches for handling user accounts: **anonymization** (pres
 
 Logged-in users can delete their own account from **My Account → Manage Account**. This requires the **Enable users to delete their own accounts** setting to be enabled (it is by default).
 
-Go to **[Settings](../settings/) → [Privacy & Security](../settings/privacy)** to configure:
+Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#gdpr-and-portability)** to configure:
 
 | Setting | Description |
 |---|---|
@@ -122,7 +122,7 @@ For full site migration (all content, users, products, orders, settings, etc.) b
 
 ### Enabling Exports
 
-Go to **[Settings](../settings/) → [Privacy & Security](../settings/privacy)** and enable **GDPR Download**. Once enabled:
+Go to **[Settings](../settings/) → [Legal & Compliance](../settings/compliance#gdpr-and-portability)** and enable **GDPR Download**. Once enabled:
 - Users see a **Download Your Data** section in their profile.
 - The account page renames from **Delete Account** to **Manage Account**.
 

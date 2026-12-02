@@ -10,6 +10,7 @@ How Vale resolves a visitor's consent decision, gates injected code, keeps the p
 | `src/Domain/Consent/` | `ConsentState` value object and `ConsentRepositoryInterface`. |
 | `src/Application/Consent/ConsentService.php` | Resolves the cookie, decides what is allowed, saves decisions, builds the cache variant. |
 | `src/Application/Consent/ConsentTextAdvisor.php` | Finds the categories that actually carry a service and generates honest banner sentences. |
+| `src/Application/Consent/CaptchaConsentGate.php` | Per-request captcha gate: the configured provider, the math fallback, or `blocked`. |
 | `app/Middleware/ConsentMiddleware.php` | Publishes the state to Twig and empties gated script globals. |
 | `app/Controllers/Front/ConsentController.php` | `POST /consent` (store) and `GET /consent/token` (CSRF token for cached pages). |
 | `src/Infrastructure/Persistence/DbalConsentRepository.php` | Appends log rows, prunes expired ones. |
@@ -45,9 +46,11 @@ if ($consent->isAllowed('analytics')) {
 
 1. the catalog in `config/consent.php` (minus `necessary`),
 2. the `consent_categories` setting (unset means "all available", empty means "none"),
-3. `ConsentTextAdvisor::activeCategories()` — categories that have a non-empty custom script (`custom_header_scripts`, `custom_footer_scripts` and their `_category` sibling) or, for marketing, an enabled advertisement code.
+3. `ConsentTextAdvisor::activeCategories()` — categories that have a non-empty custom script (`custom_header_scripts`, `custom_footer_scripts` and their `_category` sibling), an enabled advertisement code (marketing), or a provider captcha in use (`captcha`): a module setting, an enabled form builder form, or a newsletter shortcode in content, each with its site and secret keys saved.
 
-A category with no service is never offered, so the banner cannot ask for consent to something that does not exist.
+A category with no service is never offered, so the banner cannot ask for consent to something that does not exist. The `captcha` category is the exception to the operator's list: it is not a checkbox in the admin at all and is force-added when `CaptchaUsageDetector` reports a provider captcha in use and the banner is on, because the forms that use it depend on that category being offered — otherwise the visitor could never accept it and those forms would stay on the fallback or blocked forever. The detector caches its answer with the data cache TTL; the newsletter shortcode content scan is capped at one run per day and is skipped entirely when no provider keys are saved.
+
+The detector is invalidated when a post, page, form or settings screen is saved, so a new provider captcha reaches the banner immediately.
 
 ## Gating injected output
 
@@ -56,7 +59,7 @@ A category with no service is never offered, so the banner cannot ask for consen
 - `custom_header_scripts` / `custom_footer_scripts` are cleared when their `_category` is set and not allowed.
 - `advertisement_code` is cleared when `marketing` is not allowed.
 
-Unclassified scripts keep loading, and the admin screen flags them. Spam-protection challenge scripts are intentionally not gated — the admin warning calls that out.
+Unclassified scripts keep loading, and the admin screen flags them. Provider captchas are gated separately by `CaptchaConsentGate` (below), not through the script globals.
 
 ## Banner contract
 
@@ -115,13 +118,24 @@ The gate lives in both `resources/views/partials/comments.twig` and `themes/nova
 
 ## Captcha consent gate
 
-With **Fallback Spam Protection to Honeypot or Math if the visitor does not consent** enabled, `ConsentMiddleware` binds `CaptchaConsentGate` once per request:
+While the consent banner is enabled, provider captchas never render before the visitor has accepted the `captcha` category. `ConsentMiddleware` binds the gate once per request:
 
 ```php
-CaptchaConsentGate::configure($gated ? $consent->isAllowed('functional') : null);
+CaptchaConsentGate::configure(
+    $enabled ? $consent->isAllowed('captcha') : null,
+    ($settings->get('consent_gate_captcha', '0') ?? '0') === '1', // fallback
+);
 ```
 
-Rendering and validation both call `CaptchaConsentGate::effectiveType($configured)`, which returns `math` for a declined visitor and the configured provider otherwise. That keeps the challenge that was shown and the challenge that is checked identical. `CaptchaTrait` (login, register, comments, reviews), `FormFrontController` and the newsletter shortcode all go through it, and the math branch validates the hidden honeypot as well.
+- `configure(null, …)` disables gating (banner off): the configured provider is used as is and the simple cookie notice discloses it.
+- Gating on and `captcha` accepted: `effectiveType()` returns the configured provider.
+- Gating on without consent: the second argument decides the substitute — `math` when **Fallback Spam Protection to Honeypot or Math if the visitor does not consent** is on, or the `CaptchaConsentGate::BLOCKED` sentinel when it is off (the default).
+
+Rendering and validation both call `effectiveType()`, so the challenge that is shown and the challenge that is checked can never disagree. `CaptchaTrait` (login, register, comments, reviews), `FormFrontController`, and `ShortcodeProcessor` (embedded forms and the newsletter shortcode) all go through it; the math branch also validates the hidden honeypot.
+
+`blocked` surfaces render no form or challenge at all: the Twig surfaces include `resources/views/partials/_captcha_blocked.twig`, `ShortcodeProcessor::renderCaptchaConsentNotice()` emits the same message for shortcode-rendered forms, and the notice's **Cookie settings** button opens the banner through the delegated `[data-vl-open-consent]` listener in `_consent_banner.twig`. A direct POST is refused by `CaptchaTrait`/`FormFrontController` with the consent error instead of silently passing the check.
+
+The `captcha` category lives in `config/consent.php` next to the other optional categories. `_consent_banner.twig` pre-selects it for undecided visitors; **Reject optional** clears it, and accepting again reloads the page so the provider renders. `ConsentTextAdvisor` keeps the generated banner text in step: it discloses the withheld provider, says whether the math fallback is used, and — while the banner is off — states that the provider loads before a choice.
 
 ## Log and retention
 

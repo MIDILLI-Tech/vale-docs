@@ -274,11 +274,11 @@ Vale includes several captcha options that can be enabled per form:
 | **None** | No captcha |
 | **Honeypot (hidden field)** | Adds a hidden field to catch spam bots. Bots that fill it are silently rejected. |
 | **Math question** | Generates a simple math problem for users to solve |
-| **hCaptcha** | Uses hCaptcha (requires API key in [Settings](./settings/) → [Privacy](./settings/privacy)) |
-| **Google reCAPTCHA v3** | Uses reCAPTCHA v3 (requires API key in [Settings](./settings/) → [Privacy](./settings/privacy)) |
-| **Cloudflare Turnstile** | Uses Cloudflare Turnstile (requires API key in [Settings](./settings/) → [Privacy](./settings/privacy)) |
+| **hCaptcha** | Uses hCaptcha (requires API key in [Settings](./settings/) → [Security](./settings/security)) |
+| **Google reCAPTCHA v3** | Uses reCAPTCHA v3 (requires API key in [Settings](./settings/) → [Security](./settings/security)) |
+| **Cloudflare Turnstile** | Uses Cloudflare Turnstile (requires API key in [Settings](./settings/) → [Security](./settings/security)) |
 
-> If you select a captcha that requires an API key, a warning will appear if the key is not configured in **[Settings](./settings/) → [Privacy & Security](./settings/privacy#captcha-api-keys)**.
+> If you select a captcha that requires an API key, a warning will appear if the key is not configured in **[Settings](./settings/) → [Security](./settings/security#captcha-api-keys)**.
 
 ## External Form Submissions
 

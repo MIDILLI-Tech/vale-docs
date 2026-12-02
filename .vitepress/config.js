@@ -423,8 +423,8 @@ const vitepressConfig = defineConfig({
                       link: "/en/latest/admin/settings/mail"
                     },
                     {
-                      text: "Privacy & Security",
-                      link: "/en/latest/admin/settings/privacy"
+                      text: "Security",
+                      link: "/en/latest/admin/settings/security"
                     },
                     {
                       text: "Legal & Compliance",

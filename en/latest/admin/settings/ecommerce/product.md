@@ -17,7 +17,7 @@
 - None, Math question, hCaptcha, Google reCAPTCHA v3, Cloudflare Turnstile, Honeypot
 
 ::: warning
-If a captcha type requiring API keys is selected but not configured, a warning is shown. Configure API keys in **Privacy & Security → Captcha API Keys**.
+If a captcha type requiring API keys is selected but not configured, a warning is shown. Configure API keys in **Security → Captcha**.
 :::
 
 ## Cancellation & Refund Settings

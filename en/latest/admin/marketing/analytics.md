@@ -80,9 +80,9 @@ The dashboard layout, including card order, widths, and heights, is stored in yo
 
 ## Configure Analytics
 
-Enable tracking, choose the geolocation method, and exclude administrators or paths from collection in [Settings](../settings/) → [Analytics](../settings/analytics). For IP storage and pageview retention controls, see [Privacy & Security settings](../settings/privacy).
+Enable tracking, choose the geolocation method, and exclude administrators or paths from collection in [Settings](../settings/) → [Analytics](../settings/analytics). For IP storage and pageview retention controls, see [IP address privacy](../settings/compliance#ip-address-privacy) and [Data Retention](../settings/compliance#data-retention).
 
 ::: tip SEE ALSO
 - [Analytics Settings](../settings/analytics): tracking, geolocation, and exclusion options.
-- [Privacy & Security](../settings/privacy): IP privacy and data retention controls.
+- [Legal & Compliance](../settings/compliance#ip-address-privacy): IP privacy and data retention controls.
 :::

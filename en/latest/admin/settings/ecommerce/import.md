@@ -26,5 +26,5 @@ The same import is available from the terminal, see the CLI section in [Products
 - Learn how to handle [Orders](../../ecommerce/orders).
 - Create discount [Coupons](../../ecommerce/coupons).
 - Configure recurring plans in [Membership](../membership).
-- Configure captcha API keys in [Privacy & Security](../privacy).
+- Configure captcha API keys in [Security](../security).
 :::

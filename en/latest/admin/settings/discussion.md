@@ -26,7 +26,7 @@ Vale's built-in comment system stores everything in your own database. Configure
 - **Enable comment replies**: Allow users to reply to comments, up to a configurable **Maximum reply depth** (1 to 10 levels, default 2). After 3 visual levels, replies flatten and show a "Replying to @name" label to keep the layout clean.
 - **Allow users to edit/remove their own comments**: Let logged-in users edit and delete their own comments.
 - **Comments per page**: Control how many comments are visible on a page (default 5).
-- **Comment Captcha**: Select the captcha type for comment submissions, None, Math question, hCaptcha, Google reCAPTCHA v3, Cloudflare Turnstile, or Honeypot. API keys are configured in [Privacy & Security settings](./privacy).
+- **Comment Captcha**: Select the captcha type for comment submissions, None, Math question, hCaptcha, Google reCAPTCHA v3, Cloudflare Turnstile, or Honeypot. API keys are configured in [Security settings](./security).
 
 ### Disqus
 
@@ -60,6 +60,6 @@ Comment retention is configured in **[Legal & Compliance → Data Retention](./c
 ::: tip SEE ALSO
 - Manage pending [Comments](../content/comments).
 - Set per-content comment rules in the [Page Editor](../content/pages).
-- Configure captcha API keys in [Privacy & Security settings](./privacy).
+- Configure captcha API keys in [Security settings](./security).
 - Configure product reviews and star ratings in [E-Commerce → Product](./ecommerce/product#product).
 :::
