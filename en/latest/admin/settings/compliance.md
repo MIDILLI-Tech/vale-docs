@@ -63,8 +63,9 @@ Under **Legal Pages**, the **Footer menu** card reports whether a footer menu ex
 
 Enable **Online withdrawal function** to publish a withdrawal page for customers. This requires E-Commerce to be enabled.
 
-- The public page is linked from the checkout (**Right of withdrawal**) and from order confirmation emails — the email states the withdrawal period and adds a **Withdraw this order online** link that arrives with the order number already filled in; the panel's **Open the withdrawal page** link opens it directly.
-- A customer enters the order number and email address from the order confirmation, optionally a name, the items concerned and a reason, and confirms the declaration.
+- The page is labelled **Withdraw from contract here** and its submit button **Confirm withdrawal**, the wording EU consumer rules expect for the online withdrawal button. It is linked from the checkout (**Right of withdrawal**) and from order confirmation emails — the email states the withdrawal period and adds a **Withdraw this order online** link that arrives with the order number already filled in; the panel's **Open the withdrawal page** link opens it directly.
+- A customer enters their name, the order number and the email address from the order confirmation, optionally the items concerned and a reason, and confirms the declaration. The name is required; it is filled in automatically only when the order number and its billing email match.
+- A declaration that arrives after the withdrawal period is still recorded and flagged **Late** for review — submission is never refused because the deadline passed.
 - When the email matches the order's billing address, the declaration is linked to the order automatically. A declaration with an unmatched email is still recorded, without the order link.
 - The customer receives a confirmation email with a unique reference; the shop receives a notification with a link to the declaration.
 - Declarations are listed under **Orders → Withdrawals** and can be searched by reference, order, name or email. Statuses: **Pending**, **Accepted**, **Rejected**, **Completed**. Open a declaration to change its status and keep an internal note.

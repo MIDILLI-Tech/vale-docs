@@ -100,7 +100,7 @@ The **Delivery Date** field in the **Shipping & Tracking** panel records when th
 - Moving the order back out of **Completed** clears that automatic date again, so a mistaken click leaves no withdrawal period running. A date you saved yourself is never cleared this way — remove it with the empty field if it really was wrong.
 - Saving a delivery date adds a **Delivery recorded on …** entry to the order timeline; an automatic date adds its own entry that asks you to confirm it.
 - Withdrawal requests linked to the order get a **Withdrawal period** deadline of 14 days from that date. Until a delivery date exists, the deadline is estimated from the payment date.
-- Estimated deadlines — no delivery date yet, or only the automatic date from the status change — are marked **Estimated** and never mark a customer as **Late** or block a declaration as expired. Review those requests yourself; the 12-month long stop only runs from a confirmed delivery date.
+- Estimated deadlines — no delivery date yet, or only the automatic date from the status change — are marked **Estimated** and never mark a customer as **Late**. A declaration that arrives after a confirmed deadline is still recorded and flagged **Late**; nothing is refused at submission. Review those requests yourself; the 12-month long stop only runs from a confirmed delivery date.
 - The withdrawal confirmation email prints an estimated deadline with **(estimated)** next to the date.
 - Clear the field and save to remove a wrongly entered date.
 
