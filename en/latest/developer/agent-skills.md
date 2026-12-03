@@ -23,6 +23,7 @@ The folder name must match the skill `name` declared in `SKILL.md` frontmatter. 
 | `vale-env-check` | Goal-driven environment readiness report (PHP/extensions, Composer, Node, `.env`, vendor, DB, migrations, assets) with exact fix commands |
 | `vale-payment-gateway` | Full payment gateway integration: gateway class implementing `PaymentGatewayInterface`, DI factory, controller wiring, admin settings block, checkout radio, webhook route |
 | `vale-theme` | Theme scaffold under `themes/<slug>/`: `theme.json`, layout/content templates, menus, `--theme-*` color variables, dark-mode handling |
+| `vale-page-template` | Page, post, custom-content-type and shop templates from a design or pasted HTML — including HTML→Twig conversion and admin-only delivery through the theme editor or a child-theme ZIP |
 | `vale-api-endpoint` | New `/api/v1` resource: API controller with the standard JSON envelope, routes with ability middleware, test skeleton |
 | `vale-editor-block` | New TipTap editor block: node extension, settings schema, converter, styles, toolbar/slash registration |
 | `vale-cli-command` | New `php vale <cmd>` Symfony Console command: `app/Commands/` skeleton, `vale` loader registration, optional DI, `--dry-run`, dummy-data test with rollback, CLI reference pages |
