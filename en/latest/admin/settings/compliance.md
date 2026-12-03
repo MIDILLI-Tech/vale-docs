@@ -146,7 +146,7 @@ A batch number is copied to each order item when the order is placed, so the lot
 
 ## Verified reviews
 
-**E-Commerce → Product → Reviews → Only allow verified buyers to review** restricts reviews to customers who bought the product and states this on the review form. The EU Omnibus, the UK Digital Markets, Competition and Consumers Act and the US FTC review rule expect verified reviews with a clear disclosure.
+**E-Commerce → Product → Reviews → Only allow verified buyers to review** restricts logged-in reviewers to customers who bought the product and states this on the review form; it is a sub-option of **Users must be logged in to review**. Guest reviews are not blocked by it: when login is optional, a guest whose email matches an order gets the **Verified Purchase** badge instead. The EU Omnibus, the UK Digital Markets, Competition and Consumers Act and the US FTC review rule expect verified reviews with a clear disclosure.
 
 ## Data retention
 

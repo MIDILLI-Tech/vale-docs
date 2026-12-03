@@ -9,9 +9,11 @@
 | **Allow users to edit/remove their own reviews** | Logged-in users can edit and delete their own reviews |
 | **Show verified badge next to reviews from verified buyers** | Displays a "Verified Purchase" badge |
 | **Users must be logged in to review** | Only allow logged-in users to submit reviews |
-| **Only allow verified buyers to review** | Only users who purchased the product can review (appears when login is required) |
+| **Only allow verified buyers to review** | Logged-in users can review only products they purchased (shown as a sub-option of *Users must be logged in to review*) |
 | **Enable star ratings on product pages** | 5-star rating system (per-product override available) |
 | **Hold product reviews for moderation** | Guest reviews require manual approval; logged-in users are auto-approved |
+
+**Verified buyers and guest reviews**: *Only allow verified buyers to review* constrains logged-in users only. When login is not required, guests — including customers who checked out as guests — can always submit a review; if the email they enter matches an order containing the product, the review gets the **Verified Purchase** badge (when the badge is enabled). Guests are never rejected because their email does not match an order.
 
 **Review Captcha**: Select the captcha type for review submissions:
 - None, Math question, hCaptcha, Google reCAPTCHA v3, Cloudflare Turnstile, Honeypot
