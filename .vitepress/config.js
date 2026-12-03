@@ -238,6 +238,7 @@ const vitepressConfig = defineConfig({
                 {
                   text: "Content Management",
                   link: "/en/latest/admin/content/",
+                  collapsed: true,
                   items: [
                     {
                       text: "Editor",
@@ -286,6 +287,7 @@ const vitepressConfig = defineConfig({
                 {
                   text: "E-Commerce",
                   link: "/en/latest/admin/ecommerce/",
+                  collapsed: true,
                   items: [
                     {
                       text: "Products",
@@ -328,6 +330,7 @@ const vitepressConfig = defineConfig({
                 {
                   text: "Marketing",
                   link: "/en/latest/admin/marketing/",
+                  collapsed: true,
                   items: [
                     {
                       text: "Newsletter",
@@ -362,6 +365,7 @@ const vitepressConfig = defineConfig({
                 {
                   text: "Appearance",
                   link: "/en/latest/admin/appearance/",
+                  collapsed: true,
                   items: [
                     {
                       text: "Themes",
@@ -384,6 +388,7 @@ const vitepressConfig = defineConfig({
                 {
                   text: "Settings",
                   link: "/en/latest/admin/settings/",
+                  collapsed: true,
                   items: [
                     {
                       text: "General",
@@ -451,6 +456,7 @@ const vitepressConfig = defineConfig({
                 {
                   text: "System",
                   link: "/en/latest/admin/system/",
+                  collapsed: true,
                   items: [
                     {
                       text: "Updates & Backups",
@@ -491,6 +497,7 @@ const vitepressConfig = defineConfig({
                 {
                   text: "Migration",
                   link: "/en/latest/admin/migration/",
+                  collapsed: true,
                   items: [
                     {
                       text: "From WordPress",
@@ -512,6 +519,8 @@ const vitepressConfig = defineConfig({
           "/en/latest/developer/": [
             {
               text: "Basics",
+              link: "/en/latest/developer/",
+              collapsed: false,
               items: [
                 {
                   text: "Introduction",
@@ -534,6 +543,7 @@ const vitepressConfig = defineConfig({
             {
               text: "Architecture",
               link: "/en/latest/developer/architecture/",
+              collapsed: true,
               items: [
                 {
                   text: "Domain Model",
@@ -551,6 +561,7 @@ const vitepressConfig = defineConfig({
             },
             {
               text: "Extending Vale",
+              collapsed: true,
               items: [
                 {
                   text: "Theme Development",
@@ -630,6 +641,7 @@ const vitepressConfig = defineConfig({
             },
             {
               text: "Tooling & Workflow",
+              collapsed: true,
               items: [
                 {
                   text: "Testing",
@@ -663,6 +675,7 @@ const vitepressConfig = defineConfig({
             },
             {
               text: "Ship",
+              collapsed: true,
               items: [
                 {
                   text: "Deployment",
@@ -690,6 +703,7 @@ const vitepressConfig = defineConfig({
             },
             {
               text: "Meta",
+              collapsed: true,
               items: [
                 {
                   text: "Documentation Guide",
