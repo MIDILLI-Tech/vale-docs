@@ -18,7 +18,7 @@ The on/off switches for **Shop** and **Subscriptions** live in **[Settings](../)
 
 ## Before you configure the store
 
-1. Fill in **Shop → Company Identity** first. It supplies the invoice header, the company country that decides domestic vs cross-border tax, and the default checkout country.
+1. Fill in **Shop → Company Name** first. It supplies the invoice header, the company country that decides domestic vs cross-border tax, and the default checkout country.
 2. Set the **Tax Regime** and **Default VAT Rate**. Product prices are entered gross, and VAT is extracted from those prices at checkout.
 3. Choose **Who do you sell to?** and keep VIES validation on for B2B sales.
 4. Configure at least one payment gateway and enable shipping (or mark all products digital) before opening checkout.

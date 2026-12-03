@@ -24,7 +24,7 @@ do not get it — they see no **Plugins** entry in the sidebar, no Plugins card 
 Settings, and a direct visit to `/admin/plugins` answers 403.
 
 To let another role manage plugins, grant **Manage Plugins** under
-**Admin → Roles → (role) → Permissions**. Super Admin bypasses permission checks
+**Users → Roles → (role) → Permissions**. Super Admin bypasses permission checks
 and always has access. There is no separate "use" permission: the same
 `system.plugins` slug covers opening the list and toggling activation, and
 removing it hides every entry point again. Sidebar links added by plugins use

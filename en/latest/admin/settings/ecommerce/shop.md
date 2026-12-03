@@ -75,7 +75,7 @@ Vale checks the number before the order is placed:
 When VIES returns a real name, Vale compares it with the checkout company name after ignoring case, punctuation and common legal suffixes (`GmbH`, `Ltd`, `S.A.` and similar). A clear difference shows an amber warning but does not block the order or reverse charge.
 
 ::: warning
-Set **Company Identity → Country** correctly. It decides whether a sale is domestic or cross-border, so a wrong shop country can charge VAT when reverse charge should apply (or the other way around).
+Set **Company Name → Country** correctly. It decides whether a sale is domestic or cross-border, so a wrong shop country can charge VAT when reverse charge should apply (or the other way around).
 :::
 
 ### Prices and invoices

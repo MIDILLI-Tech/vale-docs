@@ -54,7 +54,7 @@ If your theme has a screenshot, place it as `theme.jpg`, `theme.png`, or `theme.
 
 ## Color Variables
 
-The `color_variables` key in `theme.json` declares which CSS custom properties site administrators can override from **Appearance > Themes > Colors** without touching your templates.
+The `color_variables` key in `theme.json` declares which CSS custom properties site administrators can override from **System > Themes > Colors** without touching your templates.
 
 ### Schema
 

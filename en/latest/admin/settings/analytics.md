@@ -22,7 +22,7 @@ If Vale runs behind Cloudflare, Nginx, Docker, or another reverse proxy, the app
 :::
 
 ::: tip FOR SYSADMINS
-`TRUSTED_PROXIES` must contain the **immediate** proxy's address as PHP sees it (`REMOTE_ADDR`), not only Cloudflare's ranges. Behind an intermediate proxy (Nginx, Traefik, CapRover, Docker) the peer is that proxy's IP/CIDR — e.g. `10.0.1.0/24` on CapRover's `captain-overlay-network`. When it does not match, Vale falls back to the proxy's IP: country/city are stored as `NULL` and every visitor appears to share one IP. Validate with **Admin → Settings → Analytics → IP Geolocation** — the Cloudflare check must report `proxy_trusted: true`. See [Environment variables](../../developer/env#trusted-proxies).
+`TRUSTED_PROXIES` must contain the **immediate** proxy's address as PHP sees it (`REMOTE_ADDR`), not only Cloudflare's ranges. Behind an intermediate proxy (Nginx, Traefik, CapRover, Docker) the peer is that proxy's IP/CIDR — e.g. `10.0.1.0/24` on CapRover's `captain-overlay-network`. When it does not match, Vale falls back to the proxy's IP: country/city are stored as `NULL` and every visitor appears to share one IP. Validate with **Settings → Analytics → IP Geolocation** — the Cloudflare check must report `proxy_trusted: true`. See [Environment variables](../../developer/env#trusted-proxies).
 :::
 
 ::: tip CLOUDFLARE CITY (CF-IPCity)

@@ -97,7 +97,7 @@ The admin route stack applies three middleware layers in order:
 2. **AdminMiddleware**: blocks roles with no panel access (`subscriber`) from `/admin`.
 3. **PermissionMiddleware**: enforces per-route permissions.
 
-Only the `super_admin` role bypasses permission checks. The `admin` role is seeded with every permission but its capabilities live in the database and can be revoked from Admin → Roles. The middleware will honour that immediately for new sessions.
+Only the `super_admin` role bypasses permission checks. The `admin` role is seeded with every permission but its capabilities live in the database and can be revoked from Users → Roles. The middleware will honour that immediately for new sessions.
 
 ### Guarding Routes
 

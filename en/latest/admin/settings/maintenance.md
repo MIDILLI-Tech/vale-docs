@@ -149,7 +149,7 @@ The two media operations (**Delete orphaned media files** / **Delete unused medi
 
 ### Clear redirect table
 
-When **Enable SEO System** is on (**[Settings] → [SEO] → General**), an additional action appears below the database optimization form.
+When **Enable SEO System** is on (**Settings → SEO → General**), an additional action appears below the database optimization form.
 
 | Action | Description |
 |--------|-------------|

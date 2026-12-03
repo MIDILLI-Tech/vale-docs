@@ -12,7 +12,7 @@ Configure both in [Settings](./) → [E-Commerce](./ecommerce/) → [Payment Gat
 
 ## Creating a Plan
 
-Go to **Memberships → Add Plan** and fill in:
+Go to **Shop → Membership Plans → Create Plan** and fill in:
 
 | Field | Description |
 |---|---|
@@ -51,7 +51,7 @@ Cancellation stops future charges. Access (gating tags) is maintained until the 
 
 ## Managing Subscriptions
 
-From the admin panel (**Memberships → Subscribers**) you can:
+From the admin panel (**Newsletter → Subscribers**) you can:
 - View all active, trialling, cancelled, and expired subscriptions
 - Manually cancel a subscription
 - Check payment status and next renewal date

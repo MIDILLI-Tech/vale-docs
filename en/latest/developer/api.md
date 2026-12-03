@@ -393,7 +393,7 @@ Vale generates real-time feeds for external marketplaces. These do not require a
 - `GET /api/v1/feed/google-taxonomy`: Browse the Google Merchant Center product taxonomy tree (used by the admin GMC category picker). **Requires any valid API token** (authentication only; no specific ability) unlike the public feeds above.
 
 ### Forms
-- `POST /api/form/{slug}`: Submit a form from an external site. Ability is optional. See [Admin → Forms → External Form Submissions](../admin/forms#external-form-submissions). With a `submit:forms` token the request bypasses domain and registered-user/membership-tag restrictions; without a token it is validated against the form's **Allowed Domains** list.
+- `POST /api/form/{slug}`: Submit a form from an external site. Ability is optional. See [Forms → External Form Submissions](../admin/forms#external-form-submissions). With a `submit:forms` token the request bypasses domain and registered-user/membership-tag restrictions; without a token it is validated against the form's **Allowed Domains** list.
 
 ### Health Check
 - `GET /api/v1/health`: Returns current system status and version. No authentication required.

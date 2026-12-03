@@ -31,7 +31,7 @@ The field adapts to the billing country:
 - **Inside the EU**: labelled **VAT Number**, with a country-prefixed example as placeholder. Click **Check** to validate it against VIES; a valid number from another member state removes VAT under the reverse-charge rule.
 - **Outside the EU**: labelled **Tax ID**, with no placeholder and no online validation. The number is stored with the order as extra information, and VAT follows your shop's tax rules for that country.
 
-Enable the business option under **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → [B2B Sales & Reverse Charge](../settings/ecommerce/shop#b2b-sales-reverse-charge)**, where the validation and invoicing behaviour are explained.
+Enable the business option under **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → [Who do you sell to?](../settings/ecommerce/shop#b2b-sales-reverse-charge)**, where the validation and invoicing behaviour are explained.
 
 ## Coupon Codes
 

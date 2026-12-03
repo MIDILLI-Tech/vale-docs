@@ -32,7 +32,7 @@ Transforms the `--theme-*` keys into `email_*` flat variables for use in Twig te
 | `--theme-border`          | `email_border`          |
 | *(any theme.json var)*    | `email_{var_name}`      |
 
-`email_primary_text` is the text color for anything painted with `email_primary`: the mail header (site name or logo fallback) and every button. The four bundled themes declare it as `--theme-primary-text` with a default of `#ffffff`, so a light primary background can be paired with dark text by changing that one value in **Settings → Mail → Email Colors** (or **Themes → Colors**) instead of editing templates.
+`email_primary_text` is the text color for anything painted with `email_primary`: the mail header (site name or logo fallback) and every button. The four bundled themes declare it as `--theme-primary-text` with a default of `#ffffff`, so a light primary background can be paired with dark text by changing that one value in **Settings → Mail → Email Colors** (or **System → Themes → Colors**) instead of editing templates.
 
 ### Template Usage
 

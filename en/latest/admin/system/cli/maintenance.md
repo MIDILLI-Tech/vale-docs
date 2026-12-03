@@ -5,7 +5,7 @@ Part of [CLI Commands](../cli).
 Diagnose the installation, rotate the application key, clear or warm caches, and force an update check.
 
 ::: tip IN THE ADMIN PANEL
-Cache clearing and warming live under **[Settings → Maintenance → Cache](../../settings/maintenance#cache)**; update checks under **[System → Updates & Backups → Updates](../updates)**. `doctor` and `key:generate` have no panel equivalent — use the terminal (the dashboard **System Status** card and `/api/v1/health` cover the health check).
+Cache clearing and warming live under **[Settings → Maintenance → Cache](../../settings/maintenance#cache)**; update checks under **[Settings → Maintenance → Updates & Backups](../../settings/maintenance#updates-backups)**. `doctor` and `key:generate` have no panel equivalent — use the terminal (the dashboard **System Status** card and `/api/v1/health` cover the health check).
 :::
 
 ## Health

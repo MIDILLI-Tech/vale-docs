@@ -655,7 +655,7 @@ CapRover / Docker Swarm: the app sees the CapRover nginx container on the `capta
 TRUSTED_PROXIES=10.0.1.0/24
 ```
 
-If Cloudflare also connects directly to the container, add Cloudflare's ranges as well. Find the peer address in the container's access log (first column) or via `docker network inspect captain-overlay-network`. Verify with the Cloudflare check in **Admin → Settings → Analytics → IP Geolocation** (`proxy_trusted: true`).
+If Cloudflare also connects directly to the container, add Cloudflare's ranges as well. Find the peer address in the container's access log (first column) or via `docker network inspect captain-overlay-network`. Verify with the Cloudflare check in **Settings → Analytics → IP Geolocation** (`proxy_trusted: true`).
 
 ## Health Checks
 

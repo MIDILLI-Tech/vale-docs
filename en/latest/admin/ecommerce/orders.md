@@ -29,7 +29,7 @@ Besides the items and totals, an invoice carries the fields a compliant commerci
 
 - **Order Number** — the order's reference, printed next to the invoice number.
 - **Delivery Date** — the date the goods were handed over. When no confirmed delivery date is recorded yet, the invoice falls back to the payment date (or the automatic date from the status change) and marks the value as estimated.
-- **Tax Number** — your own tax number from **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → Shop Tax Number**. Leave it empty and the line is omitted.
+- **Tax Number** — your own tax number from **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → Tax Number**. Leave it empty and the line is omitted.
 - **VAT Breakdown** — when an order mixes VAT rates, the totals block lists net, VAT and gross per rate (including the VAT share of shipping). Single-rate orders keep the usual one-line summary.
 
 ### Language of Invoices and Emails
@@ -50,7 +50,7 @@ Orders that carry a company name or a tax number are business orders. They are m
 
 Under **Order Info** you see the customer's company name and tax number. The tax number is labelled **VAT ID** for EU billing countries and **Tax ID** elsewhere. The same label is used on the invoice, the PDF and the order confirmation email, so a US customer never sees an EU VAT term.
 
-The **All / Business order / Private order** dropdown above the order list filters by customer type. It is only shown while B2B sales are enabled under **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → [B2B Sales & Reverse Charge](../settings/ecommerce/shop#b2b-sales-reverse-charge)** and the shop already has at least one business order.
+The **All / Business order / Private order** dropdown above the order list filters by customer type. It is only shown while B2B sales are enabled under **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → [Who do you sell to?](../settings/ecommerce/shop#b2b-sales-reverse-charge)** and the shop already has at least one business order.
 
 ## Refunds
 

@@ -4,7 +4,7 @@ Customize the look and feel of your storefront using the built-in theme manager.
 
 ## Managing Themes
 
-Go to **Appearance > Themes** to view, activate, and configure themes.
+Go to **System > Themes** to view, activate, and configure themes.
 
 - **Active Theme**: The theme currently used to render your site.
 - **Theme Previews**: Visual representation of available themes.
@@ -12,7 +12,7 @@ Go to **Appearance > Themes** to view, activate, and configure themes.
 
 ## Theme Colors
 
-Each theme exposes a set of CSS color variables that you can override without touching any code. Open **Appearance > Themes** and click **Colors** on a theme card.
+Each theme exposes a set of CSS color variables that you can override without touching any code. Open **System > Themes** and click **Colors** on a theme card.
 
 ### Color Variables
 
@@ -50,7 +50,7 @@ Themes only offer the variables they declare in their `theme.json` (see [Theme D
 
 ## Editing Templates
 
-You can edit theme templates directly from the admin panel. Go to **Appearance > Themes** and click **Edit Templates** on any theme card.
+You can edit theme templates directly from the admin panel. Go to **System > Themes** and click **Edit Templates** on any theme card.
 
 The editor sidebar shows three categories:
 
@@ -121,7 +121,7 @@ Direct template editing is intended for small tweaks. For larger changes, edit t
 
 ## Menu Locations
 
-Themes define specific areas where menus can be displayed (e.g., "Primary Navigation", "Footer"). You can assign menus to these locations in **Appearance > Menus**. Read more on menus [here](menus).
+Themes define specific areas where menus can be displayed (e.g., "Primary Navigation", "Footer"). You can assign menus to these locations in **System > Menus**. Read more on menus [here](menus).
 
 ::: warning NOTE
 If you switch themes, you may need to re-assign your menus to the locations defined by the new theme.

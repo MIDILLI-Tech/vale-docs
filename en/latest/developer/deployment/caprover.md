@@ -110,7 +110,7 @@ Config files read their values via `env('KEY', <default>)` (see `config/app.php`
 
 ### Reverse proxy / rate limiting
 
-CapRover terminates TLS in its own Nginx and forwards requests to the app, so Vale sees the proxy's IP (`10.0.1.13` on the `captain-overlay-network`) rather than the visitor's. Set `TRUSTED_PROXIES` to `10.0.1.0/24` (add Cloudflare's ranges only if Cloudflare can hit the container directly). Without it, geolocation stores `NULL` country/city, all visitors share one IP, and rate limits / captcha remote IP are wrong. Validate with **Admin → Settings → Analytics → IP Geolocation** (`proxy_trusted: true`). See [Environment variables](../env#trusted-proxies).
+CapRover terminates TLS in its own Nginx and forwards requests to the app, so Vale sees the proxy's IP (`10.0.1.13` on the `captain-overlay-network`) rather than the visitor's. Set `TRUSTED_PROXIES` to `10.0.1.0/24` (add Cloudflare's ranges only if Cloudflare can hit the container directly). Without it, geolocation stores `NULL` country/city, all visitors share one IP, and rate limits / captcha remote IP are wrong. Validate with **Settings → Analytics → IP Geolocation** (`proxy_trusted: true`). See [Environment variables](../env#trusted-proxies).
 
 ### Ready-to-Copy (SQLite)
 
@@ -215,4 +215,4 @@ Ensure the `vale-themes` volume is mounted at `/var/www/html/themes`. The Apache
 
 ### Geolocation empty or everyone shares one IP
 
-Vale sees CapRover's Nginx (`10.0.1.13`) instead of the visitor. Set `TRUSTED_PROXIES=10.0.1.0/24` in the CapRover app environment. Verify with **Admin → Settings → Analytics → IP Geolocation** (`proxy_trusted: true`). Only new pageviews receive geolocation data after the change.
+Vale sees CapRover's Nginx (`10.0.1.13`) instead of the visitor. Set `TRUSTED_PROXIES=10.0.1.0/24` in the CapRover app environment. Verify with **Settings → Analytics → IP Geolocation** (`proxy_trusted: true`). Only new pageviews receive geolocation data after the change.

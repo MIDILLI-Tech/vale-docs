@@ -42,7 +42,7 @@ The full column-level mapping reference lives in [CLI Commands](../system/cli/im
 
 ### Navigation Menus
 
-Navigation menus are imported in both WXR and DB modes. Menu locations vary by theme, so assign them after import under **Appearance → Menus**. Items whose target cannot be resolved are kept as custom links with the original URL.
+Navigation menus are imported in both WXR and DB modes. Menu locations vary by theme, so assign them after import under **System → Menus**. Items whose target cannot be resolved are kept as custom links with the original URL.
 
 ## Interactive Import
 

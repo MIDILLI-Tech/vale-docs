@@ -138,7 +138,7 @@ Find the peer address in the access log (first column):
 docker logs --tail 20 <container>
 ```
 
-Verify with the Cloudflare check (`proxy_trusted: true`) in **Admin → Settings → Analytics → IP Geolocation**. After changing this value only **new** pageviews receive geolocation data. Container environment variables override `.env` (Dotenv is loaded immutably).
+Verify with the Cloudflare check (`proxy_trusted: true`) in **Settings → Analytics → IP Geolocation**. After changing this value only **new** pageviews receive geolocation data. Container environment variables override `.env` (Dotenv is loaded immutably).
 
 ## Listings & Search
 

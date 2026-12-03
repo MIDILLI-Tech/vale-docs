@@ -4,7 +4,7 @@ Choose the primary font family used across your website frontend.
 
 ## Selecting a Font
 
-Go to **Appearance → Fonts**. You'll see a grid of available fonts, each with a live preview.
+Go to **System → Fonts**. You'll see a grid of available fonts, each with a live preview.
 
 | Font | Style |
 |------|-------|

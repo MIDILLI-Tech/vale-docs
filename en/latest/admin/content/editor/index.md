@@ -264,7 +264,7 @@ The copy stays in this browser. It is not shared with other browsers, devices or
 
 The color picker is used throughout the editor for text color, highlight, table borders, and block backgrounds. It offers:
 
-- **Theme Colors**: Swatches for the active theme's configured color variables appear at the top, labeled with their names (e.g. *Primary Color*). These are managed under [Themes → Theme Colors](../../appearance/themes#theme-colors)
+- **Theme Colors**: Swatches for the active theme's configured color variables appear at the top, labeled with their names (e.g. *Primary Color*). These are managed under [System → Themes → Theme Colors](../../appearance/themes#theme-colors)
 - **Custom picker**: Drag inside the saturation/brightness square and along the hue slider to compose any color visually. The target field updates live while dragging
 - **21 preset swatches**: Organized in three rows: cool hues, warm hues, and a neutral gray ramp
 - **Hex input**: Type a custom hex value (e.g. `ff0000`) and press Enter

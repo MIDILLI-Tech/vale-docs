@@ -4,7 +4,7 @@ Build and manage the menus that allow visitors to navigate your site.
 
 ## Creating a Menu
 
-Go to **Appearance → Menus**.
+Go to **System → Menus**.
 1. **Name**: Give your menu a descriptive name (e.g., "Main Nav", "Footer Links").
 2. **Items**: Add links to your menu. You can choose from:
    - **Pages**: Link to any of your hierarchical pages.

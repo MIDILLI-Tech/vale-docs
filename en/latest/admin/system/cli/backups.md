@@ -5,7 +5,7 @@ Part of [CLI Commands](../cli).
 Create, list, download, delete and restore full or partial backups of the database and site files.
 
 ::: tip IN THE ADMIN PANEL
-**[System → Updates & Backups → Backups](../updates#backups)** (also reachable from **[Settings → Maintenance → Updates & Backups](../../settings/maintenance#updates-backups)**) creates, downloads, deletes and restores backups.
+**[Settings → Maintenance → Updates & Backups → Backups](../../settings/maintenance#updates-backups)** (the same page opens from the dashboard's **Vale Version** card) creates, downloads, deletes and restores backups.
 :::
 
 ## Backups
