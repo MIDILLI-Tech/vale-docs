@@ -43,7 +43,18 @@ If you bill German customers, keep the GoBD bookkeeping principles in mind. Vale
 - **Immutability**: Finalized invoices cannot be silently changed or deleted. To correct an invoice, reissue it so the original stays on record.
 - **Audit Trails**: Every issue and reissue is logged with a timestamp and the admin name, including the full snapshot at issue time.
 - **Retention**: Vale never deletes invoices on its own, but backups and long-term archiving are your responsibility. Include the database in your backup strategy.
-- **Numbering**: the invoice number identifies one invoice once, which is what §14(4) no. 4 UStG asks for. A gap-free run is not required (UStAE 14.5 paragraph 10), and IHK guidance confirms that several number series and letter/digit mixes are allowed. Invoice numbers follow the order number, so they are unique but not sequential.
+- **Numbering**: the invoice number identifies one invoice once, which is what §14(4) no. 4 UStG asks for. A gap-free run is not required (UStAE 14.5 paragraph 10), and IHK guidance confirms that several number series and letter/digit mixes are allowed. Vale numbers invoices from the **Invoice number prefix** setting, so they are unique but not sequential, and a reissue takes a new number while recording the one it supersedes.
+
+### E-Invoices (EN 16931)
+
+Business customers in Germany must receive structured e-invoices, and issuing them becomes mandatory from 2027 (2028 for smaller businesses); cross-border EU business invoices follow from 2030. Turn the feature on under **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → Issue EN 16931 e-invoices**. The card is only shown when the shop country is in the EU, and the prefix field opens once the toggle is on. Nothing is generated while the toggle is off.
+
+With the feature on, every issued invoice gets two more downloads next to **PDF**:
+
+- **XML** — the XRechnung document (UBL 2.1, EN 16931), for portals and accounting systems that import invoices directly.
+- **ZUGFeRD** — a single PDF/A-3B file that carries the same invoice data as an attachment, so one file works both as a readable PDF and as a machine-readable invoice.
+
+Both are built from the frozen snapshot, so an older version of an invoice keeps producing the document it was issued with. Changing the prefix later does not renumber anything that already exists.
 
 ## Business (B2B) Orders
 
