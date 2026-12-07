@@ -47,7 +47,7 @@ If you bill German customers, keep the GoBD bookkeeping principles in mind. Vale
 
 ### E-Invoices (EN 16931)
 
-Business customers in Germany must receive structured e-invoices, and issuing them becomes mandatory from 2027 (2028 for smaller businesses); cross-border EU business invoices follow from 2030. Turn the feature on under **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → Issue EN 16931 e-invoices**. The card is only shown when the shop country is in the EU, and the prefix field opens once the toggle is on. Nothing is generated while the toggle is off.
+Business customers in Germany must receive structured e-invoices, and issuing them becomes mandatory from 2027 (2028 for smaller businesses); cross-border EU business invoices follow from 2030. Turn the feature on under **[Settings](../settings/) → Compliance → Issue EN 16931 e-invoices**. The card is only shown when the shop country is in the EU, and the prefix field opens once the toggle is on. Nothing is generated while the toggle is off.
 
 With the feature on, every issued invoice gets two more downloads next to **PDF**:
 
@@ -55,6 +55,8 @@ With the feature on, every issued invoice gets two more downloads next to **PDF*
 - **ZUGFeRD** — a single PDF/A-3B file that carries the same invoice data as an attachment, so one file works both as a readable PDF and as a machine-readable invoice.
 
 Both are built from the frozen snapshot, so an older version of an invoice keeps producing the document it was issued with. Changing the prefix later does not renumber anything that already exists.
+
+To check the documents against the official German rules, run `composer einvoice:validate`. It builds a set of sample invoices and passes them through the KoSIT validator — the same engine the receiving authorities use for the EN 16931 and XRechnung Schematron rules. Java 11 or newer must be installed; the validator and its rule set are downloaded to `storage/.kosit/` on the first run and reused afterwards. The reports are written to `storage/.kosit/reports/`, one file per invoice, and the command fails when any document is rejected. The same check is available in CI as the **Validate e-invoices** workflow, which runs on demand, weekly, and on pull requests that touch the e-invoice code.
 
 ## Business (B2B) Orders
 
