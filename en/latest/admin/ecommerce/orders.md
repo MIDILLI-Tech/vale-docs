@@ -27,7 +27,7 @@ The invoice sheet shows your site logo in the top-right corner when one is set u
 
 Besides the items and totals, an invoice carries the fields a compliant commercial invoice needs:
 
-- **Order Number** — the order's reference, printed next to the invoice number.
+- **Order Number** — the order's reference, printed next to the invoice number. It is random (for example `ORD-9F3A1C7E5B2D4A68`) rather than sequential, so nobody can read order volume off a reference or walk the list by guessing. Vale draws a new number when the value is already taken, so a store never ends up with two orders sharing one reference.
 - **Delivery Date** — the date the goods were handed over. When no confirmed delivery date is recorded yet, the invoice falls back to the payment date (or the automatic date from the status change) and marks the value as estimated.
 - **Tax Number** — your own tax number from **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → Shop → Tax Number**. Leave it empty and the line is omitted.
 - **VAT Breakdown** — when an order mixes VAT rates, the totals block lists net, VAT and gross per rate (including the VAT share of shipping). Single-rate orders keep the usual one-line summary.
@@ -43,6 +43,7 @@ If you bill German customers, keep the GoBD bookkeeping principles in mind. Vale
 - **Immutability**: Finalized invoices cannot be silently changed or deleted. To correct an invoice, reissue it so the original stays on record.
 - **Audit Trails**: Every issue and reissue is logged with a timestamp and the admin name, including the full snapshot at issue time.
 - **Retention**: Vale never deletes invoices on its own, but backups and long-term archiving are your responsibility. Include the database in your backup strategy.
+- **Numbering**: the invoice number identifies one invoice once, which is what §14(4) no. 4 UStG asks for. A gap-free run is not required (UStAE 14.5 paragraph 10), and IHK guidance confirms that several number series and letter/digit mixes are allowed. Invoice numbers follow the order number, so they are unique but not sequential.
 
 ## Business (B2B) Orders
 
