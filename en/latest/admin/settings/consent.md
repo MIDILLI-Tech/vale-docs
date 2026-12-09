@@ -36,7 +36,7 @@ While the banner is off, the simple cookie notice from **General → Site → Co
 | **Spam protection (captcha)** | Lets a third-party captcha (reCAPTCHA, hCaptcha, Turnstile) load on the forms that use it. Offered only while the banner is on and a provider captcha is actually used (its keys must be saved too). |
 | **Functional** | Preferences and convenience features (for example remembering a language or layout choice). |
 | **Analytics** | Analytics services you added yourself. |
-| **Marketing** | Advertising and remarketing tags. |
+| **Marketing** | Advertising and remarketing tags, plus the comment systems that set their own cookies (Disqus, Facebook). |
 
 Only categories that have something assigned to them are offered. If nothing on your site needs marketing, visitors are never asked about marketing — and the banner text does not mention it either.
 
@@ -48,7 +48,7 @@ The captcha category is not part of the category list: it is offered automatical
 - **Advertisement code** follows the marketing category.
 - **Provider captchas** (reCAPTCHA, hCaptcha, Turnstile) wait for the spam protection category while the banner is on. Until the visitor accepts, forms show the local math question plus a hidden honeypot, or — with the fallback switched off — a consent-required notice with a **Cookie settings** button.
 - **Embedded videos and pasted iframes** are never loaded until the visitor clicks them. YouTube embeds are served through `youtube-nocookie`, so even the click does not create tracking cookies.
-- **Third-party comments** (Disqus, Giscus, Facebook) render a "Load comments" card instead of loading on page open. Nothing is requested from the provider until the visitor clicks.
+- **Third-party comments** (Disqus, Giscus, Facebook) render a "Load comments" card instead of loading on page open. Nothing is requested from the provider until the visitor clicks. Disqus and Facebook also follow the marketing category while the banner is on: a visitor who rejects marketing gets a **Cookie settings** button instead. Giscus needs no category.
 
 Scripts without a category still load before consent — the Custom Scripts screen flags them, so assign a category to each one you add.
 
@@ -87,7 +87,7 @@ The decision itself lives in the first-party `vl_consent` cookie for 180 days. C
 - [ ] You tested **Reject optional** on a private window and confirmed the scripts disappear.
 - [ ] A form that uses a provider captcha shows the consent gate (math/honeypot or the consent-required notice) in a private window and loads the provider after **Accept all**.
 - [ ] The Cookie settings button reopens the banner and a withdrawal removes the scripts again.
-- [ ] A comment page shows the "Load comments" card first and loads the provider only after a click.
+- [ ] A comment page shows the "Load comments" card first and loads the provider only after a click; with Disqus or Facebook selected, rejecting marketing keeps the comments unloaded.
 - [ ] If you sell or share data with US visitors: **US Privacy Opt-Out** is on and the banner shows the Do Not Sell link.
 - [ ] Your privacy policy explains what is stored and why. The page selected under **E-Commerce → Legal & Compliance → Privacy Policy Page** is linked from the banner.
 

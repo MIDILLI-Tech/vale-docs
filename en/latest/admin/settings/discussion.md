@@ -17,6 +17,10 @@ Choose which comment platform to use under **[Settings](./) → Discussion → [
 | **Giscus** | GitHub Discussions | Public GitHub repo with Discussions enabled |
 | **Facebook** | Facebook social plugin | Facebook App ID |
 
+### Consent and third-party comments
+
+Every third-party system is rendered as a **Load comments** card: no request goes to the provider before the visitor clicks. When the [cookie consent banner](./consent) is on, **Disqus** and **Facebook** also wait for the **Marketing** category — those two set their own cookies and may use data for advertising, so a visitor who rejects marketing sees a **Cookie settings** button instead until they accept. **Giscus** is not gated: it is a cookie-free GitHub Discussions frontend, so the click alone loads it.
+
 ### Local
 
 Vale's built-in comment system stores everything in your own database. Configure these options when Local is selected:

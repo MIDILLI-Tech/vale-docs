@@ -46,6 +46,7 @@ See [Multi-Language](../content/translations) for creating translations, transla
 These settings are only visible when **Enable advertisement** is turned on in **[Settings](../settings/) → [General](../settings/general) → [Features](../settings/general#features)**.
 
 - **Advertisement Code**: Paste your HTML/JS ad code here (e.g. AdSense, Bing Ads, etc.).
+- **Ad Code Without Marketing Consent**: Shown instead of the code above when a visitor rejects marketing cookies. Paste a non-personalized or limited ads snippet (for example Google limited ads or Microsoft Advertising). Leave empty to show no ads to those visitors. The fallback applies to automatic placements and to the `[ad]` shortcode alike. It has no effect while the consent module is off — then the normal code always renders.
 - **Auto Placement**: Choose where ads are automatically placed:
   - **Manual (Shortcode only)**: Use the `[ad]` shortcode inside your content.
   - **Head (For Auto Ads / Scripts)**: Injected into the `<head>`.
@@ -57,6 +58,10 @@ These settings are only visible when **Enable advertisement** is turned on in **
 
 ::: tip
 Regardless of this setting, you can always use the `[ad]` shortcode inside your content.
+:::
+
+::: warning
+Vale only chooses which snippet is served; it does not change your ad network's own rules. Google, for example, requires a Google-certified consent platform for AdSense traffic from the EEA and the UK, which the built-in banner is not. Check the network's policy before relying on consent-free ads.
 :::
 
 ## Collaboration
