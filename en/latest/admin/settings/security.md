@@ -10,11 +10,11 @@ Configure API credentials for captcha services. The actual captcha type selectio
 - **E-Commerce → Product**: captcha for reviews
 - **Registration** tab, captcha for login and registration
 - **Form Editor**: captcha for custom forms
-- **Newsletter form shortcode**: its `captcha` attribute in the content
+- **Newsletter form**: captcha for the newsletter sign-up form
 
 The captcha panel lists these modules with direct links, so you can jump to the place where the type is chosen.
 
-Saving both keys is required but not enough on its own: the **Spam protection (captcha)** category is offered only when a provider captcha is actually used (a module setting, an enabled form, or a newsletter shortcode) and both keys are saved.
+Saving both keys is required but not enough on its own: the **Spam protection (captcha)** category is offered only when a provider captcha is actually used (a module setting, an enabled form, or a newsletter form) and both keys are saved.
 
 Three services are supported, each with collapsible configuration. A test widget appears after saving a Site Key, click **Test this captcha** to verify that rendering and server-side verification both work.
 

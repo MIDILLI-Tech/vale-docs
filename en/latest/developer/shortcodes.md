@@ -28,6 +28,7 @@ Embeds a newsletter sign-up form.
   - `button`: submit button label
   - `privacy_page`: slug of a page to link in the required consent checkbox
   - `tag`: subscriber tag assigned on subscribe
+  - `captcha`: provider captcha type to use for this form (its keys must be configured)
 
 ## [toc]
 

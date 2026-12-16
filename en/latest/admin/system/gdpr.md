@@ -118,7 +118,7 @@ Admins can select multiple users and apply **Activate**, **Deactivate**, or **An
 
 Vale can export user data as JSON for GDPR data portability requests. The user download covers profile details, addresses, every order, the active subscription, comments, form submissions, consent records, withdrawal requests and the newsletter subscription. Orders are read in pages, so the export is not capped at a fixed number of records.
 
-For full site migration (all content, users, products, orders, settings, etc.) between Vale instances, use the **Export/Import** tools in **[Settings](../settings/) → [Maintenance](../settings/maintenance) → [Data Export / Import](../settings/maintenance#data)** or the [CLI commands](./cli/import-export#export) (`php vale export` / `php vale import`).
+For full site migration (all content, users, products, orders, settings, etc.) between Vale instances, use the **Export/Import** tools in **[Settings](../settings/) → [Maintenance](../settings/maintenance) → [Data Export / Import](../settings/maintenance#data)** or the [CLI export/import commands](./cli/import-export#export).
 
 ### Enabling Exports
 

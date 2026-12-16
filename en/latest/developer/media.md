@@ -100,3 +100,7 @@ Provider logins (Steam, Facebook, Google, GitHub) go through `AuthController::ap
 Avatars are part of guest-visible HTML (author bylines, comment lists), which the [page cache](./page-cache) stores. Filenames are random, so every upload produces a new URL and the previous file is deleted immediately; every avatar write path therefore calls `PageCache::flush()` so no cached page keeps pointing at a removed file. The header avatar is per-session and is never served from the page cache.
 
 See the [Users admin guide](../admin/users#profile-pictures) for the user-facing workflow.
+
+## File layout and renditions
+
+Original uploads live under `storage/uploads/`. The **Create year/month folders for uploads** setting places files in `uploads/YYYY/MM/`; otherwise they sit directly in `uploads/`. `MediaUploadService` stores and validates files, and `ImageProcessor` generates derived thumbnails and WebP variants next to the original. Deleting a media record removes the original and all its variants. `media:scan` registers originals found on disk and regenerates missing renditions; see [CLI Commands → `media:scan`](../admin/system/cli/content#media-scan).

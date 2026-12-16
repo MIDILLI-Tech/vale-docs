@@ -128,7 +128,7 @@ Under **[Settings](../settings/) → [Maintenance](../settings/maintenance) → 
 | **Automatic update checks** | On | Check for new releases during each daily cron run |
 | **Automatically apply updates** | Off | Install available releases automatically during cron (a backup is created first) |
 
-When the master switch is off, cron never checks for or applies updates, even when running with `--force-update`. This is useful for managed environments where updates are handled outside Vale (e.g., by a package manager or deployment pipeline). Manual checks remain available at any time via **Check Now** on the Updates page or [`php vale update:check`](./cli/maintenance#update-check).
+When the master switch is off, cron never checks for or applies updates, even when running with `--force-update`. This is useful for managed environments where updates are handled outside Vale (e.g., by a package manager or deployment pipeline). Manual checks remain available at any time via **Check Now** on the Updates page or the [`update:check`](./cli/maintenance#update-check) CLI command.
 
 See [CLI Commands](./cli) for the full cron setup guide.
 

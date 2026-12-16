@@ -134,7 +134,7 @@ When the [Membership](../ecommerce/memberships) module is active, the product ed
 
 - Visitors without an active membership holding at least one of the required tags can still open the product page (title, images, description, and price remain visible).
 - The **Add to Cart** button is hidden and replaced with a "members only" notice and a link to the membership plans page.
-- Direct add-to-cart requests are rejected server-side, so the restriction cannot be bypassed by POSTing to the cart endpoint.
+- The restriction is enforced on the server, so it cannot be bypassed by sending requests directly.
 
 Leave all tags unchecked to keep the product purchasable by everyone.
 
@@ -180,7 +180,7 @@ Tick one or more products in the list to open the bulk action bar, then click **
 - **Selected products**: the ticked rows are exported.
 - **Select all matching**: when the list is filtered and you tick the header checkbox to select all matching products, **Export** downloads every product matching the current filters (across all pages), not just the visible rows.
 
-For a full-catalog export, use the CLI instead: [`php vale export:products`](../system/cli/import-export#export-products) `--output=products.csv`.
+For a full-catalog export, use the [`export:products`](../system/cli/import-export#export-products) CLI command instead.
 
 ## Product Categories
 
@@ -207,25 +207,6 @@ Vale can also import products from its own CSV format. This is useful when you h
 
 Download the template from **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → [Import](../settings/ecommerce/import#import)** tab (or use the **Export CSV** link on any product as a starting point). The template includes two example rows: a simple product and a variable product with two variations.
 
-### CLI
-
-::: tip FOR SYSADMINS
-The commands below run in a terminal. If someone else manages hosting for you, forward this section to them.
-:::
-
-```bash
-php vale import:products --file=products.csv
-php vale import:products --file=products.csv --dry-run
-php vale import:products --file=products.csv --import-media --update-existing
-```
-
-| Option | Description |
-|--------|-------------|
-| `--file=<path>` | **(Required)** Path to a Vale products CSV file |
-| `--import-media` | Download product/variant images from URLs into the media library |
-| `--update-existing` | Update products that already exist (matched by slug). Without this flag, existing products are skipped |
-| `--dry-run` | Preview the import inside a transaction without writing to the database |
-
 ### Admin Panel
 
 Go to **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → [Import](../settings/ecommerce/import#import)** tab and use the **Vale Products** card:
@@ -234,6 +215,10 @@ Go to **[Settings](../settings/) → [E-Commerce](../settings/ecommerce/) → [I
 2. Fill in your products. Only the **name** column is required; all other columns are optional.
 3. Upload the CSV and choose whether to download images and whether to update existing products.
 4. Click **Import Vale Products CSV**.
+
+::: tip CLI IMPORT
+To import the same CSV from the terminal, use the [`import:products`](../system/cli/import-export#import-products) command. Its options are listed under [CLI Commands → Import and Export](../system/cli/import-export#import-products).
+:::
 
 ### CSV Columns
 
@@ -281,51 +266,28 @@ The `variations` column contains a JSON array where each object represents one v
 ### Behavior
 
 - **New products** are created with the provided slug (auto-suffixed if it already exists).
-- **Existing products** are skipped unless `--update-existing` is passed. When updating, all editable fields are overwritten, categories and gallery are replaced, and old variations are removed before new ones are inserted.
+- **Existing products** are skipped unless **Update Existing** is checked. When updating, all editable fields are overwritten, categories and gallery are replaced, and old variations are removed before new ones are inserted.
 - **Categories** in `category_ids` are resolved by ID or by slug. Missing slugs are left unmatched (no auto-creation in the generic importer).
-- **Images** in `featured_image_url`, `gallery`, and `download_files` are only fetched when `--import-media` is set. URLs to private or loopback addresses are blocked.
+- **Images** in `featured_image_url`, `gallery`, and `download_files` are only fetched when **Import Media** is checked. URLs to private or loopback addresses are blocked.
 
 ## Import Products from Marketplaces
 
 Instead of entering every product by hand, Vale can import your existing catalog from **Shopify**, **Etsy**, **eBay**, or **Amazon** using the command-line importer. Each marketplace importer reads the platform's own export file, creates the products including variations, resolves categories, and can download product images into the media library.
 
 ::: tip THE LINK IS IN THE PANEL
-Each platform card in [Settings → E-Commerce → Import](../settings/ecommerce/import#import) has a **Get Export File** link that opens that platform's own export screen. Export the file there, then run the command below.
-:::
-
-::: tip FOR SYSADMINS
-The importers below run in a terminal. Run with `--dry-run` first to preview. No data is written.
+Each platform card in [Settings → E-Commerce → Import](../settings/ecommerce/import#import) has a **Get Export File** link that opens that platform's own export screen. Export the file there, then import it from the card or with the matching [CLI command](../system/cli/import-export#import).
 :::
 
 ### Getting Started
 
-The importers are CLI commands that run from your Vale project root:
-
-```bash
-php vale import:shopify --file=products.csv
-php vale import:etsy    --file=listings.csv
-php vale import:ebay    --file=listings.csv
-php vale import:amazon  --file=inventory.xlsx
-```
-
-Run with `--dry-run` first to preview how many products and variants would be imported or skipped. No data is written:
-
-```bash
-php vale import:shopify --file=products.csv --dry-run
-```
-
-| Option | Description |
-|---|---|
-| `--file=<path>` | **(Required)** Path to the platform export file (CSV, TSV, or Excel `.xlsx`/`.xlsm`) |
-| `--import-media` | Download product/variant images into the media library |
-| `--dry-run` | Preview the import without writing to the database (image downloads are skipped) |
+The marketplace importers are CLI commands. [CLI Commands → Import and Export](../system/cli/import-export#import) lists the commands and options for each platform, including the dry-run option that previews how many products and variants would be imported or skipped without writing data.
 
 **Common behavior:**
 
 - **Status**: Products are created as **Published** when the source listing is active, otherwise as **Draft**.
 - **Variations**: Multi-row products become variable products (Shopify handle, eBay item number, Amazon parent/child).
 - **Categories**: Shopify (`Type` / `Product Category`), Etsy (`Section`), and eBay category names are matched or created automatically.
-- **Media**: Image URLs are fetched only with `--import-media`. For security, requests to private or loopback addresses are blocked.
+- **Media**: Image URLs are fetched only when media download is enabled. For security, requests to private or loopback addresses are blocked.
 - **Prices**: Shopify and eBay compare-at / start prices become a **sale price** when they are higher than the selling price.
 
 ### Shopify (`import:shopify`)

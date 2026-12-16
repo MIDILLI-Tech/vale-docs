@@ -34,7 +34,7 @@ Each theme exposes a set of CSS color variables that you can override without to
 | `--theme-accent` | Accent / Highlight Color | Highlights, badges, small accents |
 | `--theme-border` | Border / Divider Color | Borders and dividers |
 
-Themes only offer the variables they declare in their `theme.json` (see [Theme Development → Color Variables](../../developer/themes#color-variables)); if a theme defines none, the ten defaults above are offered.
+Themes only offer the color variables they declare (see [Theme Development → Color Variables](../../developer/themes#color-variables)); if a theme defines none, the ten defaults above are offered.
 
 ### Editing Colors
 
@@ -45,7 +45,7 @@ Themes only offer the variables they declare in their `theme.json` (see [Theme D
 - The **Live Preview** panel on the right renders a mock header, hero, buttons and card with your current values. Hover the buttons to test hover colors.
 - Click **Save Colors** to apply. Saved values are injected site-wide as CSS variables and override the theme defaults on every frontend page.
 - While custom colors are active, a **Custom Colors Active** badge is shown and **Reset to Default Colors** (next to the save button) removes all overrides after confirmation.
-- Changes take effect immediately; if you don't see them, clear the page cache (**CLI:** [`php vale cache:clear`](../system/cli/maintenance#cache-clear)).
+- Changes take effect immediately; if you don't see them, clear the page cache under **[Settings](../settings/) → [Maintenance](../settings/maintenance#cache)** (terminal: [CLI Commands → `cache:clear`](../system/cli/maintenance#cache-clear)).
 - **Theme colors also apply to transactional emails**: the same variables are used for email buttons, backgrounds, borders, and text (see [Mail → Templates → Email Colors](../settings/mail#email-color-settings)). Enable "Use theme colors for emails" in the mail Templates sub-tab and your emails will automatically match your website's color scheme.
 
 ## Editing Templates
@@ -56,10 +56,10 @@ The editor sidebar shows three categories:
 
 - **Main Templates**: Core layout files
 - **Page Templates**: Templates in `page-templates/` directory, which can be used while creating pages.
-- **Custom Content Templates**: Auto-generated templates for your active Custom Content Types (CCTs). Each CCT may get its own template file (`{cct-slug}.twig`) in the theme's `templates/` folder. See more [here](#custom-content-templates).
+- **Custom Content Templates**: Auto-generated templates for your active Custom Content Types (CCTs). Each CCT may get its own template file in the theme's templates folder. See more [here](#custom-content-templates).
 
 ::: warning SYSTEM TEMPLATES IN BUNDLED THEMES ARE REPLACED ON UPDATE
-`default`, `dark`, `nova` and `vivid` ship with Vale, so a new version replaces the template files that belong to the theme — that is how theme fixes and new front-end features arrive. The editor shows this warning when you open one of those system templates; edits to them are lost on the next update. Custom page/CPT templates you create in a bundled theme are not protected either: they normally survive, but a future release with the same filename can overwrite them. Create a **child theme** that inherits the bundled one (`"parent": "dark"` in its `theme.json`) and customize the copy. Themes you built or uploaded yourself are never part of an update package, so they are safe.
+`default`, `dark`, `nova` and `vivid` ship with Vale, so a new version replaces the template files that belong to the theme — that is how theme fixes and new front-end features arrive. The editor shows this warning when you open one of those system templates; edits to them are lost on the next update. Custom page/CPT templates you create in a bundled theme are not protected either: they normally survive, but a future release with the same filename can overwrite them. Create a **child theme** that inherits the bundled one and customize the copy (see [Theme Development → Theme Inheritance](../../developer/themes#theme-inheritance)). Themes you built or uploaded yourself are never part of an update package, so they are safe.
 :::
 
 ### Deleting Page Templates
@@ -82,31 +82,18 @@ If you have Custom Content Types defined in **Content Types**, the editor shows 
 - If no templates exist yet, the section shows **No templates found**.
 - Use the **New Template for** dropdown to pick a CCT and create its template file instantly.
 - The **Extend post.twig** checkbox (checked by default) controls the seed content:
-  - **Checked**: The new file extends `post.twig`, so it stays tiny and automatically inherits future updates to `post.twig` / the active theme.
-  - **Unchecked**: The new file receives a full copy of `post.twig` so you can freely redesign the template without inheritance constraints.
+  - **Checked**: The new file extends the post template, so it stays small and automatically inherits future updates to the post template / the active theme.
+  - **Unchecked**: The new file receives a full copy of the post template so you can freely redesign it without inheritance constraints.
 
 ### Descriptions
 
-If a template file contains a `{# DESCRIPTION: ... #}` comment on the first line, that text will be shown in the sidebar instead of the filename.
+If a template file contains a description comment on the first line, that text is shown in the sidebar instead of the filename. See [Theme Development → Page Templates](../../developer/themes#page-templates) for the template format.
 
-### Placeholders 
-The editor provides quick-insert buttons for common placeholders:
+### Placeholders
 
-::: v-pre
-- `{{ site_name }}`
-- `{{ site_url }}`
+The editor provides quick-insert buttons for common placeholders, including the site name, site URL and post fields. When editing a **Custom Content Template**, the placeholder chips switch to show post variables and any custom fields defined for that content type.
 
-
-Additional placeholders are available when editing page templates. When editing a **Custom Content Template**, the placeholder chips switch to show post variables and any custom fields defined for that content type (e.g. `{{ post.title }}`, `{{ post.body }}`, `{{ field_name }}`).
-
-#### Short-form field placeholders
-
-Custom field placeholders can be written in **short form**: just the field name inside double braces, e.g. `{{ field_name }}`. When you save a **Custom Content Template**, short-form placeholders are automatically expanded to the long form `{{ post.getMetaValue('field_name', '') }}`, which is what Twig needs to resolve the value at render time. Long-form placeholders work too and are stored exactly as you write them.
-:::
-
-::: tip SHORT FORM IN CONTENT BODIES
-The short form <code v-pre>{{ field_name }}</code> can also be used inside **post/content body text** (not just templates). There it is resolved at render time by the shortcode processor; see [Custom Content Types → Custom Field Placeholders](../content/content-types#custom-field-placeholders). Do **not** use the long form <code v-pre>{{ post.getMetaValue('field_name', '') }}</code> inside body text; it is only valid inside `.twig` template files.
-:::
+You can also use field placeholders inside post and page body text. See [Theme Development → Custom Content Templates](../../developer/themes#custom-content-templates) for the placeholder formats and how custom fields are resolved.
 
 ### Saving
 

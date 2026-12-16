@@ -240,6 +240,23 @@ The file name (without `.twig`) is stored as the page's template key and may be 
 </div>
 ```
 
+## Custom Content Templates
+
+Each Custom Content Type (CCT) can have its own template file inside the theme's `templates/` folder, named `{cct-slug}.twig`. The admin template editor creates these files and offers a **New Template for** dropdown.
+
+- **Extending `post.twig`.** When the admin **Extend post.twig** checkbox is checked (the default), the generated file extends `post.twig` and stays small, so future changes to the post template or the active theme reach it automatically. Unchecked, the file receives a full copy of `post.twig` and can be redesigned freely.
+
+::: v-pre
+- **Descriptions.** A template can start with a `{# DESCRIPTION: ... #}` comment on its first line. The admin sidebar shows that text instead of the filename.
+- **Placeholders.** The editor's quick-insert chips offer these placeholders:
+  - `{{ site_name }}` — site name
+  - `{{ site_url }}` — site URL
+  - `{{ post.title }}`, `{{ post.body }}` — current entry fields
+  - `{{ field_name }}` — custom field value by field key
+- **Custom field short form.** In a Custom Content Template, a custom field can be written as `{{ field_name }}`. On save it is expanded to the long form `{{ post.getMetaValue('field_name', '') }}`, which Twig resolves at render time. Both forms work in template files.
+- **Body text.** The short form `{{ field_name }}` also works in post and page body text, where the shortcode processor resolves it at render time. The long form is valid only inside `.twig` template files; in body text it is shown literally.
+:::
+
 ## Frontend Dark Chrome
 
 The storefront layout ships dark styles for its header/footer surfaces, opt-in via a `dark` class on `<html>`. Any page can enable it (persist the choice in the `vl_frontend_theme` cookie to keep it across visits):
@@ -330,6 +347,10 @@ We recommend using the built-in asset system (Tailwind & esbuild) as described i
 ```twig
 <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 ```
+
+### Menu item CSS classes
+
+Menu items have a **CSS** field for Tailwind utility classes such as `text-orange-400`, `bg-orange-400`, `font-bold`, and `underline`. The bundled themes apply the class to every item in the menu; a custom theme may ignore the field. If a class entered in the admin does not appear on the site, rebuild the stylesheet with `npm run build:css` (see [Build Process](./build)).
 
 ::: tip SEE ALSO
 - Complete list of [Twig Globals](./themes/twig-globals).

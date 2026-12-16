@@ -97,7 +97,7 @@ The company name and VAT number are printed in the invoice **Bill To** block and
 5. Confirm that a domestic business order still shows VAT.
 
 ::: tip FOR SYSADMINS
-The checkout contacts the European Commission's VIES service over HTTPS. If outbound access to `ec.europa.eu` is blocked, customers can still order: Vale charges VAT and shows the fallback warning instead of failing the checkout. The endpoint can be changed in `config/reference-data.php` under `vat_validation.vies_endpoint`.
+The checkout contacts the European Commission's VIES service over HTTPS. If outbound access to `ec.europa.eu` is blocked, customers can still order: Vale charges VAT and shows the fallback warning instead of failing the checkout.
 :::
 
 ## Channel Manager

@@ -32,7 +32,7 @@ Vale needs a canonical base URL and refuses to start without one, so every page 
 - Add `APP_URL` to your `.env` file (or the container environment) as a full address: `APP_URL=https://example.com`.
 - Include the subfolder when Vale is installed in one: `APP_URL=https://example.com/cms`; a trailing slash is removed automatically.
 - Restart the container after changing a Docker environment variable.
-- Confirm with [`php vale doctor`](#system-health-check), which reports `APP_URL configured`.
+- Confirm with the [health check](./cli/maintenance#doctor), which reports `APP_URL configured`.
 
 ### Database Connection Failed
 - Verify your DB credentials in `.env`.
@@ -40,14 +40,7 @@ Vale needs a canonical base URL and refuses to start without one, so every page 
 
 ## System Health Check
 
-If you have command-line access to the server (or are running Docker), use the built-in health check to diagnose common issues:
-
-```bash
-php vale doctor
-```
-
-For containerized deployments, run the same check inside the container: `docker compose exec vale-app vale doctor`
-for a Compose stack, or `docker exec vale vale doctor` for a single container started with `docker run`.
+If you have command-line access to the server (or are running Docker), use the built-in health check to diagnose common issues. Run it from the terminal or inside the container as shown under [CLI Commands → `doctor`](./cli/maintenance#doctor).
 
 Any failed check indicates a problem that blocks the application; fix those first (see [CLI Commands](./cli) for details).
 
@@ -92,11 +85,7 @@ User logins with their passwords will keep working, so you should not worry abou
 
 ### Recovery Steps
 
-1. **Generate a new APP_KEY:**
-   ```bash
-   php vale key:generate
-   ```
-   This displays a new key and lists all settings that must be re-entered.
+1. **Generate a new APP_KEY:** follow [CLI Commands → `key:generate`](./cli/maintenance#key-generate). It displays a new key and lists all settings that must be re-entered.
 
 2. **Update `.env` manually:**
    Open `.env` in a text editor and replace the `APP_KEY` value with the new key.
@@ -120,11 +109,7 @@ User logins with their passwords will keep working, so you should not worry abou
    customer. This only applies when `ENCRYPT_PII=true`; if encryption was off,
    address data is stored in plaintext and unaffected.
 
-6. **Verify:**
-   ```bash
-   php vale doctor
-   ```
-   Check that all encrypted settings pass validation.
+6. **Verify:** run the health check under [CLI Commands → `doctor`](./cli/maintenance#doctor) and check that all encrypted settings pass validation.
 
 ::: warning Backups
 Always keep a backup of your `.env` file in a secure location. The `APP_KEY` cannot be recovered if lost.

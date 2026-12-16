@@ -96,14 +96,14 @@ For a colored background behind the item, use `bg-` instead of `text-` (add `tex
 
 - **Only the items themselves are affected.** In the bundled themes the class is applied to every item — links, headings, and the top items that open a dropdown. A custom theme may ignore the field.
 - **Use exact class names.** Type the values from the tables above (e.g. `text-orange-400`). Random words or color codes like `#ff8c00` won't work.
-- If a new class you type doesn't appear on the site, it may need to be rebuilt into the site's stylesheet. Ask your developer to run `npm run build:css`.
+- If a new class you type doesn't appear on the site, the stylesheet may need to be rebuilt. See [Theme Development → Menu item CSS classes](../../developer/themes#menu-item-css-classes).
 
 ## Locations
 
 Your theme defines specific locations where menus can be displayed (e.g., "Header", "Footer").
 
 1. **Assigning a Menu**: Once you've built a menu, you can assign it to a location in the **Manage Locations** tab or directly within the menu editor.
-2. **Supported Locations**: The available locations are determined by your active theme's `theme.json` file.
+2. **Supported Locations**: The available locations are defined by your active theme; see [Theme Development → Dynamic Menus](../../developer/themes#dynamic-menus).
 
 ::: info MISSING LOCATIONS
 If you see a warning **"(missing in current theme)"**, it means that menu location was defined in a previous theme but is not supported by your current active theme. The menu remains saved, but it won't be displayed until assigned to a supported location.

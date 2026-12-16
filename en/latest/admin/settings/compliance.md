@@ -59,6 +59,15 @@ Click **Create a new page →** to open the page editor in a new tab.
 
 Under **Legal Pages**, the **Footer menu** card reports whether a footer menu exists and whether it has a Legal column. **Add Legal section** adds the Legal column with the selected policy pages; **Create footer menu** creates the menu first. If no footer menu exists, the policy pages are printed as a plain row in the footer instead.
 
+## E-invoices (EN 16931)
+
+Germany requires structured e-invoices for business customers from 2027 (2028 for smaller businesses); cross-border EU business invoices follow from 2030. The card is shown in the **Legal & Compliance Profile** sub-tab only when E-Commerce is enabled and the shop country is in the EU.
+
+- **Issue EN 16931 e-invoices**: turns on the extra invoice downloads — **XML** (XRechnung, UBL 2.1) and **ZUGFeRD** (PDF/A-3B with the invoice data attached). Nothing is generated while the toggle is off. See [Orders → E-Invoices](../ecommerce/orders#e-invoices-en-16931) for where the downloads appear.
+- **Invoice number prefix**: opens once the toggle is on. Numbers stay random and unique, for example `INV-9F3A1C7E5B2D4A68`; the law requires every invoice number to be unique, not a gap-free run. Changing the prefix later does not renumber invoices that already exist.
+
+Both downloads are built from the frozen invoice snapshot, so an older version of an invoice keeps producing the document it was issued with.
+
 ## Online withdrawal
 
 Enable **Online withdrawal function** to publish a withdrawal page for customers. This requires E-Commerce to be enabled.

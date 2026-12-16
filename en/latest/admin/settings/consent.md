@@ -40,7 +40,7 @@ While the banner is off, the simple cookie notice from **General → Site → Co
 
 Only categories that have something assigned to them are offered. If nothing on your site needs marketing, visitors are never asked about marketing — and the banner text does not mention it either.
 
-The captcha category is not part of the category list: it is offered automatically when a provider captcha is actually used somewhere — a module setting, an enabled form builder form, or a `[newsletter_form captcha="…"]` shortcode in content — and that provider's site and secret keys are saved. Saved keys alone change nothing: a module that only selected the type, or keys nobody uses, leave the category out. The answer is cached with the data cache TTL and refreshed when content, forms or settings change. Adding or removing any other category is a policy change: bump **Consent Version** so every visitor is asked again.
+The captcha category is not part of the category list: it is offered automatically when a provider captcha is actually used somewhere — a module setting, an enabled form builder form, or a newsletter form in content — and that provider's site and secret keys are saved. Saved keys alone change nothing: a module that only selected the type, or keys nobody uses, leave the category out. Adding or removing any other category is a policy change: bump **Consent Version** so every visitor is asked again.
 
 ## Which code is gated
 

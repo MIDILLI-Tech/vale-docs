@@ -46,6 +46,12 @@ $repo = $this->createStub(PostRepositoryInterface::class);
 $repo->method('findById')->willReturn($post);
 ```
 
+## E-Invoice Validation
+
+`composer einvoice:validate` builds a set of sample invoices and passes them through the KoSIT validator — the same engine the receiving authorities use for the EN 16931 and XRechnung Schematron rules. Java 11 or newer must be installed; the validator and its rule set are downloaded to `storage/.kosit/` on the first run and reused afterwards. The reports are written to `storage/.kosit/reports/`, one file per invoice, and the command fails when any document is rejected.
+
+The same check is available in CI as the **Validate e-invoices** workflow, which runs on demand, weekly, and on pull requests that touch the e-invoice code.
+
 ## CI/CD
 
 Vale uses **GitHub Actions** to automatically run the test suite and static analysis on every push and pull request. See `.github/workflows/` for configuration details.

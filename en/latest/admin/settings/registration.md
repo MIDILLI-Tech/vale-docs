@@ -71,7 +71,7 @@ See [Users & Roles](../users#two-factor-authentication-2fa) for the day-to-day w
 
 With the switch on, every user gets a **Public bio** box and a **Public display name** field on their profile page. The display name replaces the account name in post bylines, comment author names and the author page; leave it empty to keep using the account name. Bios accept **bold**, *italic* and `[label](https://…)` links with a live preview, and are capped at 2,000 characters.
 
-Author pages live at `/blog/author/<user id>`, where the blog segment follows your [blog routing setting](./content#blog). They are added to the XML sitemap with a schema.org `Person` block, and show the avatar, the bio and that author's published posts. Without a bio the page lists the posts only.
+Author pages follow your [blog routing setting](./content#blog). They are added to the XML sitemap and show the avatar, the bio and that author's published posts. Without a bio the page lists the posts only.
 
 See [Users & Roles → Public author profiles](../users#public-author-profiles) for the day-to-day workflow.
 

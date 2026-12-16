@@ -25,6 +25,7 @@ php vale import:wordpress --db-dump=wordpress.sql                       # SQL du
 | Option | Description |
 |---|---|
 | `--file=<path>` | Path to a WordPress WXR (XML) export file |
+| `--type=<db\|wxr>` | Force import type (auto-detected from options) |
 | `--wp-db=<name>` | WordPress database name (live connection) |
 | `--wp-user=<user>` | WordPress database user |
 | `--wp-pass=<pass>` | WordPress database password |
@@ -35,12 +36,22 @@ php vale import:wordpress --db-dump=wordpress.sql                       # SQL du
 | `--media-path=<dir>` | Path to `wp-content/uploads` for local media copy |
 | `--import-media` | Import media files (requires `--media-path` or `--download-media`) |
 | `--download-media` | Download media files from URLs (DB and WXR modes). Thumbnails and WebP variants are generated automatically after the import |
+| `--download-product-files` | Download WooCommerce digital product/variation files into the media library (DB + WXR mode) |
 | `--allow-private-hosts` | Allow media downloads from private/internal addresses, required when the source WordPress runs on `localhost` or a LAN IP (refused by default) |
+| `--keep-wp-tables` | Keep WordPress tables in Vale's database after a dump import (default: removed automatically) |
 | `--cleanup` | Drop WordPress source tables after import (live DB mode only, with confirmation) |
 | `--cleanup-vale` | Drop WP-prefixed tables from Vale's database (auto-runs for `--db-dump`) |
 | `--fix-slugs` | Fix non-compliant slugs already in the database (auto-sanitized during import) |
-| `--dry-run` | Preview changes without writing to the database |
+| `--all` | Import all modules (skips the interactive wizard) |
+| `--posts` | Import posts, pages, terms, comments, and SEO |
+| `--woocommerce` | Import WooCommerce products, categories, variations, orders, and SEO |
+| `--users` | Import users/authors |
+| `--subscribers` | Import newsletter subscribers |
+| `--seo` | Import SEO metadata |
 | `--post-types=<types>` | Comma-separated list of additional post types to import |
+| `--dry-run` | Preview changes without writing to the database |
+
+Running the command without any module or source flags on an interactive terminal starts a guided wizard. Importing from a SQL dump removes the WordPress tables it added automatically after the import; pass `--keep-wp-tables` to keep them.
 
 **Imported data:** users, categories, tags, custom terms, posts, pages, products, newsletter subscribers (MailPoet), media, SEO metadata (Yoast / Rank Math), post relationships (parent/child).
 

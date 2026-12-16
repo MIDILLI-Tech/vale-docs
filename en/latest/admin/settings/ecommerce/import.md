@@ -18,7 +18,7 @@ Use the **Vale Products** card to import your own product catalog from a CSV fil
 For the complete column reference, variation format, and CLI equivalent, see [Products → Import Your Own Catalog](../../ecommerce/products#import-your-own-catalog).
 
 ::: tip FOR SYSADMINS
-The same import is available from the terminal, see the CLI section in [Products → Import Your Own Catalog](../../ecommerce/products#import-your-own-catalog).
+The same import is available from the terminal with the [`import:products`](../../system/cli/import-export#import-products) command.
 :::
 
 ::: tip SEE ALSO

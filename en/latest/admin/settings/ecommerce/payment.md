@@ -48,7 +48,7 @@ PayPal subscription webhooks are only processed when they can be verified agains
 To get the ID:
 
 1. Open your provider's developer dashboard via the quick access link in the settings panel under **Live** (or **Sandbox**).
-2. In the **Webhooks** section, add a webhook with the URL shown in the settings panel and subscribe to the listed subscription events.
+2. Add a webhook for your site using the URL and subscription events shown in the settings panel.
 3. Copy the displayed **Webhook ID** and paste it into **PayPal → Webhook ID**.
 
 ::: warning SANDBOX VS LIVE

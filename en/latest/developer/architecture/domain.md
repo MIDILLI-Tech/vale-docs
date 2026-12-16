@@ -30,6 +30,8 @@ At checkout, `CheckoutController::requiredAgeForItems()` returns the highest `mi
 
 **Batch snapshot.** When the order is written, the product's batch number is copied into `order_items.batch_number`. Past orders keep the lot that was actually sold even if the product is edited later; an empty batch number is stored as `NULL` and rendered nowhere.
 
+**VIES validation.** Checkout contacts the European Commission's VIES service over HTTPS. The endpoint is configured in `config/reference-data.php` under `vat_validation.vies_endpoint`. If outbound access to `ec.europa.eu` is blocked, checkout falls back to charging VAT and shows the fallback warning instead of failing.
+
 ### User & Auth
 - **Entities**: `User`, `Role`, `Permission`.
 - **Logic**: Granular RBAC (Role-Based Access Control) and authentication state management.

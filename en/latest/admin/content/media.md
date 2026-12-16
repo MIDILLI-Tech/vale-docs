@@ -111,5 +111,5 @@ These options are available under **[Settings](../settings/) → [Content](../se
 Thumbnails are derived files of the original image (small, medium, large, plus WebP variants when conversion is enabled). Deleting a media record removes the original and all its variants, so no manual cleanup is needed.
 
 ::: tip SEE ALSO: developer reference
-File layout, rendition regeneration, and scan behavior live in the codebase (`MediaUploadService`, `ImageProcessor`) and the [CLI Commands](../system/cli) reference for `media:scan`.
+File layout, rendition regeneration, and scan behavior are documented under [Developer → Media](../../developer/media) and [CLI Commands](../system/cli) for `media:scan`.
 :::
