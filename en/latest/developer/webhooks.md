@@ -51,7 +51,7 @@ hash_equals($expected, $_SERVER['HTTP_X_VL_SIGNATURE']); // true if valid
 ## Delivery Behaviour
 
 - Delivery is **synchronous and fire-and-forget**: errors are logged but never thrown to the calling request.
-- **Private / local IP addresses** are blocked as delivery targets (SSRF protection).
+- **Private / local IP addresses** are blocked as delivery targets (SSRF protection). For a trusted target that resolves to a LAN address, list its hostname in [`TRUSTED_OUTBOUND_HOSTS`](./env#outbound-requests).
 - There is no automatic retry on failure. If reliability is critical, use a queue service as the target URL.
 
 ## Order events

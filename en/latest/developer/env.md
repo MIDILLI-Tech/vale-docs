@@ -140,6 +140,20 @@ docker logs --tail 20 <container>
 
 Verify with the Cloudflare check (`proxy_trusted: true`) in **Settings → Analytics → IP Geolocation**. After changing this value only **new** pageviews receive geolocation data. Container environment variables override `.env` (Dotenv is loaded immutably).
 
+## Outbound Requests
+
+| Variable | Description | Default |
+|---|---|---|
+| `TRUSTED_OUTBOUND_HOSTS` | Comma-separated hostnames that may resolve to a private or LAN IP address without being blocked by the SSRF guard. Applies to outbound webhooks and every other feature that fetches URLs through `PrivateNetworkGuard`. Matching is exact and case-insensitive; wildcards and subdomains are not supported. Enter hostnames only — a scheme, port, or path is ignored. Leave empty to block every private/local target. | none (empty) |
+
+Use `TRUSTED_OUTBOUND_HOSTS` only for trusted first-party endpoints. A local DNS or router rule can resolve a public domain name to a LAN address, which the SSRF guard treats as private. List the hostname to allow it:
+
+```ini
+TRUSTED_OUTBOUND_HOSTS=api.example.com, hooks.example.com
+```
+
+Every feature that calls `PrivateNetworkGuard` trusts the listed host, not only webhooks. Do not list `localhost` or hosts you do not control.
+
 ## Listings & Search
 
 | Variable | Description | Default |
