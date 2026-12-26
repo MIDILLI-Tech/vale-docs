@@ -13,20 +13,20 @@ Choose how to resolve visitor country and city from IP address:
 | Mode | Description |
 |------|-------------|
 | **None** | No geolocation data |
-| **Cloudflare header (CF-IPCountry, CF-IPCity)** | Uses the `CF-IPCountry` (and `CF-IPCity`) headers set by Cloudflare |
+| **Cloudflare header (CF-IPCountry, CF-IPCity)** | Uses the visitor location Cloudflare sends along. Choose this when your site runs behind Cloudflare. |
 | **IP2Location LITE DB1 (Country)** | Free IP2Location country database. Auto-downloaded on first use. |
 | **IP2Location LITE DB3 (Country + City)** | Free IP2Location city database. Downloaded manually; the panel links the account page and the download. |
 
-::: warning BEHIND A PROXY OR CLOUDFLARE?
-If Vale runs behind Cloudflare, Nginx, Docker, or another reverse proxy, the app may only see the proxy's IP. Geolocation then silently records empty country/city for every visit, and every visitor appears to share one IP. Find the peer address in the container access log (first column) and add its subnet to `TRUSTED_PROXIES` (see [Environment variables](../../developer/env#trusted-proxies)). Forward this to whoever manages your hosting if you do not have server access.
+::: warning NO COUNTRIES, OR ONLY ONE VISITOR?
+If every visit has an empty country, or all visitors seem to share one IP address, your site runs behind Cloudflare or another proxy that Vale does not know yet. Forward the box below to whoever manages your hosting.
 :::
 
 ::: tip FOR SYSADMINS
-`TRUSTED_PROXIES` must contain the **immediate** proxy's address as PHP sees it (`REMOTE_ADDR`), not only Cloudflare's ranges. Behind an intermediate proxy (Nginx, Traefik, CapRover, Docker) the peer is that proxy's IP/CIDR — e.g. `10.0.1.0/24` on CapRover's `captain-overlay-network`. When it does not match, Vale falls back to the proxy's IP: country/city are stored as `NULL` and every visitor appears to share one IP. Validate with **Settings → Analytics → IP Geolocation** — the Cloudflare check must report `proxy_trusted: true`. See [Environment variables](../../developer/env#trusted-proxies).
+Add the address of the proxy directly in front of Vale to `TRUSTED_PROXIES`. That is not always Cloudflare: with Nginx, Traefik, CapRover or Docker in between, it is that proxy's address. [Environment variables → Trusted proxies](../../developer/env#trusted-proxies) lists the value for each setup and how to verify it.
 :::
 
-::: tip CLOUDFLARE CITY (CF-IPCity)
-`CF-IPCountry` is sent by Cloudflare automatically and gives the country. City is **not** sent by default — enable it in Cloudflare under **Rules → Settings → Managed Transforms → Add visitor location headers** (older dashboards: **Rules → Transform Rules → Managed Transforms → Add visitor location headers**). Without it only the country is recorded.
+::: tip CITY IS MISSING?
+Cloudflare sends the country automatically, but the city only after you turn on its visitor location headers. Search the Cloudflare documentation for "visitor location headers". Without them Vale records the country only.
 :::
 
 ### IP2Location Database

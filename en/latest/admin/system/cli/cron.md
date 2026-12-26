@@ -23,6 +23,8 @@ php vale cron:run
 * * * * * php /var/www/vale/vale cron:run >> /dev/null 2>&1
 ```
 
+The command exits with a non-zero code when the run aborts or a requested cleanup (`--clean-cache`, `--prune-revisions`) fails, so a monitoring tool can alert you. A single campaign that fails is written to the server error log and does not stop the other tasks.
+
 Tasks dispatched by cron:
 - Scheduled post and product publishing
 - Post/page expiry and scheduled URL swaps (`posts_expired` / `swaps_processed` in the run summary)

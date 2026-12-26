@@ -21,11 +21,10 @@ A few safety rules to know:
 
 Settings → Registration → **Public Profiles** enables author pages site-wide (off by default).
 
-- With the toggle on, every user gets a **Public bio** box and a **Public display name** field on the account profile page. The display name is optional — when it is empty the account name is used. It replaces the account name in post bylines, comment author names and the author page. The bio supports a small markdown subset — **bold**, *italic* and `[label](https://…)` links — with a live preview, and the text is capped at 2,000 characters.
-- Author pages are listed in the XML sitemap (once per author with published posts, when the blog is enabled) and carry a schema.org `Person` block with the display name, page URL, avatar and bio. Article structured data links every post to its author page too.
-- Author names in post bylines, blog cards, the custom-type author box and the post footer link to the author page at `/blog/author/<user id>`. The blog segment follows your blog routing setting.
-- The author page shows the avatar, the bio and that author's published posts with pagination. When the toggle is off, or the user has no bio, the page shows the post list only — the author link never leads to an empty page.
-- Saving a bio flushes the page cache, because author pages are cached for guests.
+- With the toggle on, users can add a **Public bio** and a **Public display name** on their account profile page. The display name is optional; without it the account name is used.
+- The display name appears on posts, comments and the author page. The bio can contain **bold**, *italic* and links, up to 2,000 characters.
+- Author names on posts link to the author page, which shows the picture, the bio and that author's published posts. With the toggle off, or without a bio, the page lists the posts only.
+- Author pages are included in the sitemap, and search engines receive the author's name and picture along with each post.
 
 ## Profile Pictures
 

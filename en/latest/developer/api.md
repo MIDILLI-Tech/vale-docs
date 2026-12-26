@@ -398,7 +398,76 @@ Vale generates real-time feeds for external marketplaces. These do not require a
 - `GET /api/v1/feed/google-taxonomy`: Browse the Google Merchant Center product taxonomy tree (used by the admin GMC category picker). **Requires any valid API token** (authentication only; no specific ability) unlike the public feeds above.
 
 ### Forms
-- `POST /api/form/{slug}`: Submit a form from an external site. Ability is optional. See [Forms → External Form Submissions](../admin/forms#external-form-submissions). With a `submit:forms` token the request bypasses domain and registered-user/membership-tag restrictions; without a token it is validated against the form's **Allowed Domains** list.
+- `POST /api/form/{slug}`: Submit a form from an external site. (ability optional: `submit:forms`)
+
+**Allow External Submissions** must be on in the form editor (see [Forms → External Form Submissions](../admin/forms#external-form-submissions)); a token does not bypass that switch.
+
+- **With a `submit:forms` token** the domain, registered-user and membership-tag restrictions are skipped.
+- **Without a token** the request is checked against the form's **Allowed Domains** list. Subdomains are permitted automatically; an empty list accepts any origin.
+
+Field values are nested under `fields`. Form-encoded bodies work too, with the same nesting (`fields[name]`).
+
+```json
+{
+  "fields": {
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "message": "Hello!"
+  }
+}
+```
+
+The response is JSON with `success` and a message. Missing required fields return an error that lists their labels. If the form uses a honeypot, send its field with an empty value; a filled honeypot discards the submission silently.
+
+#### Submission export format
+
+**Forms → Submissions** exports the current form together with its translations; a single-language tab limits the file to that form. Files are named after the form slug and the date. Columns come from the current form definition: answers of deleted or renamed fields are dropped, Static Text blocks are never exported.
+
+**CSV** — `ID`, `Form`, `Language`, one column per field label, `Submitted At`, `IP Address`, `User Agent`, `Read` (`1` or `0`). Multiple answers are joined with `, `. The file is UTF-8 with a BOM, and cells starting with `=`, `+`, `-`, `@`, a tab or a carriage return get a leading apostrophe against formula injection.
+
+```csv
+ID,Form,Language,Name,Email,Message,Submitted At,IP Address,User Agent,Read
+42,Contact us,en,Jane Doe,jane@example.com,Hello!,2026-11-23 10:14:02,203.0.113.24,Mozilla/5.0 (Windows NT 10.0; Win64; x64),1
+```
+
+**JSON** — `form`, `exported_at` (ISO 8601), `fields` in display order, and `submissions` with the answers under `data`, keyed by field name:
+
+```json
+{
+  "form": {
+    "id": 7,
+    "name": "Contact us",
+    "slug": "contact-us",
+    "language": "en"
+  },
+  "exported_at": "2026-11-23T10:20:31+00:00",
+  "fields": [
+    { "name": "name", "label": "Name" },
+    { "name": "email", "label": "Email" },
+    { "name": "message", "label": "Message" }
+  ],
+  "submissions": [
+    {
+      "id": 42,
+      "form": {
+        "id": 7,
+        "name": "Contact us",
+        "slug": "contact-us",
+        "language": "en"
+      },
+      "created_at": "2026-11-23T10:14:02+00:00",
+      "is_read": true,
+      "ip_address": "203.0.113.24",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+      "data": {
+        "name": "Jane Doe",
+        "email": "jane@example.com",
+        "message": "Hello!"
+      }
+    }
+  ]
+}
+```
 
 ### Health Check
 - `GET /api/v1/health`: Returns current system status and version. No authentication required.

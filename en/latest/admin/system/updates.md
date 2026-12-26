@@ -6,7 +6,7 @@ Vale has a built-in update and backup system so you can keep your installation c
 
 Open the **Updates** tab from the **Vale Version** card on the dashboard, or by going to **[Settings](../settings/) → [Maintenance](../settings/maintenance) → [Updates & Backups](../settings/maintenance#updates-backups)** and clicking **Go to Updates**. That same panel also has a **Backups** button that opens the other tab directly.
 
-Vale checks a remote update manifest for new releases. Click **Check Now** to force an immediate check outside the scheduled cron window.
+Vale looks for new releases automatically. Click **Check Now** to check right away.
 
 If the last check could not reach the update server, the page shows a red notice with the reason and when the failed attempt happened. Your **Last Checked** time only moves forward after a successful check, so a failed attempt never looks like a fresh one. Vale keeps retrying in the background, and **Check Now** starts a new attempt immediately.
 
@@ -29,27 +29,28 @@ The **Updates** tab shows:
    - Verify its integrity and signature
    - Create an automatic backup of your current database and files
    - Extract and replace application files
-   - Run any new database migrations automatically
+   - Update the database if the release needs it
    - Clear all caches
 2. A progress bar shows what is happening. Keep the tab open until the update finishes; the page then reloads and confirms the new version.
 
 A backup is created automatically before every update. If anything goes wrong, restore it from the **Backups** tab (see [Rollback](#rollback)).
 
-When a release changes the database schema, Vale shows a blue notice above **Install update** ("This update includes database schema changes…"). It is informational: the same automatic backup covers you, and the migrations still run as part of the update.
+When a release changes the database, Vale shows a blue notice above **Install update**. It is only for your information: the automatic backup covers the database too.
 
 ## What an Update Keeps
 
 An update replaces Vale's own files and nothing else. Your configuration, media and extensions stay exactly as they are:
 
-| Path | Contents |
-|---|---|
-| `.env` | Environment configuration |
-| `storage/` | Logs, cache, sessions, backups |
-| `storage/uploads/` | Media library files |
-| `vendor/` | Composer dependencies |
-| `content/` | Your own plugins and drop-ins |
+- Your settings, content, users and orders
+- Your media library
+- Your backups and logs
+- Your own plugins
 
-Plugin updates are managed separately from Vale's own updates, from **[System → Plugins](./plugins#updating-plugins)**; a Vale update never replaces plugin code under `content/`. Plugin update checks use the same automatic-check schedule (at most once every 24 hours), but plugin updates are never applied automatically. When one is available, the dashboard shows a **Plugin updates** notice linking to the plugin screen.
+::: tip FOR SYSADMINS
+Protected paths: `.env`, `storage/` (including `storage/uploads/`), `vendor/` and `content/`.
+:::
+
+Plugin updates are managed separately from Vale's own updates, from **[System → Plugins](./plugins#updating-plugins)**. Plugin update checks use the same automatic-check schedule (at most once every 24 hours), but plugin updates are never applied automatically. When one is available, the dashboard shows a **Plugin updates** notice linking to the plugin screen.
 
 **Themes** are a mix of both worlds. The themes that ship with Vale (`default`, `dark`, `nova`, `vivid`) belong to the release, so a new version replaces their template files — that is how theme fixes and new front-end features reach your site. A theme you built or uploaded yourself is never part of the package, so an update does not touch it, and neither are files you added to a bundled theme.
 
@@ -108,7 +109,7 @@ If an update causes issues, open the **Backups** tab and find the snapshot Vale 
 Under **[Settings](../settings/) → [Maintenance](../settings/maintenance) → [Data Export / Import](../settings/maintenance#data)**, you can export your entire site for migration to another Vale instance:
 
 - **Export**: Click **Export** to generate a complete JSON snapshot of Posts, Pages, Products, Orders, Users, Categories, Tags, SEO metadata, Settings, Media, Content Types, Menus, Comments, Forms, Coupons, Redirects, Tax Rates, and Membership Plans. The file downloads automatically.
-- **Import**: Upload a previously exported JSON or ZIP file to import content. An **ID remapping engine** preserves all relational links (authors, categories, featured images, etc.) between the source and target site. Secret settings (API keys, payment secrets) are skipped unless explicitly included, and media files are not part of the export; copy the uploads directory and rescan media after import.
+- **Import**: Upload a previously exported JSON or ZIP file to import content. Links between items (authors, categories, featured images and so on) are kept. Secret settings (API keys, payment secrets) are skipped unless explicitly included, and media files are not part of the export; copy the `storage/uploads/` folder yourself and rescan media after the import.
 
 For large datasets, use the [CLI commands](./cli/import-export#export) instead of the browser upload.
 

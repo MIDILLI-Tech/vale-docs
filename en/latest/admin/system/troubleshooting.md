@@ -17,26 +17,33 @@ This is a web-server rewrite issue. On Apache ensure rewrites are enabled and th
 :::
 
 ### Blank Screen or 500 Error
-- Ask your host to check the PHP/server error logs (on Docker: container logs).
-- Ensure the `storage/` directory and its subfolders are writable by the web server.
-- For 500 and 403 errors, the error page displays a **Reference ID**. Share this ID with support or use it to locate the matching log entry.
+- The error page shows a **Reference ID**. Note it down and send it to your host or support together with the time of the error; it leads them to the matching log entry.
+- If the error started after an update, restore the automatic backup (see [Rollback](./updates#rollback)).
+- If it started after enabling a plugin, see [All plugins switched off](./plugins#all-plugins-switched-off).
 
 ::: tip FOR SYSADMINS
-Set `APP_DEBUG=true` in `.env` to see the detailed error message. Debug mode also writes unhandled exceptions with stack traces to `storage/logs/errors.log`; errors are always sent to the server log as well.
+Check the PHP/server error log (on Docker: the container logs) and make sure `storage/` and its subfolders are writable by the web server. Set `APP_DEBUG=true` in `.env` to see the detailed error message. Debug mode also writes unhandled exceptions with stack traces to `storage/logs/errors.log`; errors are always sent to the server log as well.
 :::
 
 ### Site shows "APP_URL must be set to an absolute URL"
 
-Vale needs a canonical base URL and refuses to start without one, so every page returns a 500 until it is set. Vale never derives this address from the request, which is what keeps password-reset, payment and newsletter links pointing at your real domain.
+Vale does not know the address of your site yet and stops until it is set. Forward the box below to whoever manages your hosting.
+
+::: tip FOR SYSADMINS
+Vale never derives its base URL from the request, which keeps password-reset, payment and newsletter links pointing at the real domain.
 
 - Add `APP_URL` to your `.env` file (or the container environment) as a full address: `APP_URL=https://example.com`.
 - Include the subfolder when Vale is installed in one: `APP_URL=https://example.com/cms`; a trailing slash is removed automatically.
 - Restart the container after changing a Docker environment variable.
 - Confirm with the [health check](./cli/maintenance#doctor), which reports `APP_URL configured`.
+:::
 
 ### Database Connection Failed
-- Verify your DB credentials in `.env`.
-- Ensure the database server is running and the user has permission to access the specified database.
+Vale cannot reach its database. This is almost always a hosting problem, so contact your host first.
+
+::: tip FOR SYSADMINS
+Verify the database credentials in `.env`, and check that the database server is running and the user may access the database.
+:::
 
 ## System Health Check
 
@@ -55,13 +62,18 @@ Any failed check indicates a problem that blocks the application; fix those firs
 ## Content & Media
 
 ### Images not appearing
-- Ensure the `storage/uploads/` directory is writable and accessible.
+- Open **Media** and check that the file is still there. If it is missing, upload it again.
+- If the file is there but does not show on the site, clear the cache (see below).
+- If no image loads at all, forward the box below to your host.
+
+::: tip FOR SYSADMINS
+- Make sure `storage/uploads/` is writable and accessible.
 - If images return 404, the web server is not serving `/uploads/`. Keep the `.htaccess` that ships with Vale in place (Apache) or apply the equivalent rules on nginx; see [Web Server Protection](../../developer/security/#web-server-document-root-protection).
-- Check if your server has the `GD` extension installed for thumbnail generation.
+- Thumbnails need the PHP `GD` extension.
+:::
 
 ### Changes not appearing on the site
-- Clear the application cache under **[Settings](../settings/) → [Maintenance](../settings/maintenance#cache)**.
-- If `APP_DEBUG` is false, Vale uses full-page caching. Changes may take a few minutes to appear unless the cache is manually cleared.
+- Visitors see saved copies of your pages, so a change can take a few minutes. To see it right away, clear the cache under **[Settings](../settings/) → [Maintenance](../settings/maintenance#cache)**.
 
 ## Stale Admin UI After Deploy
 
@@ -77,7 +89,7 @@ Exact commands for each layer (orchestrator task lists, cache-clear commands, ca
 
 ## Lost or Changed APP_KEY
 
-If the `APP_KEY` in your `.env` file is lost or changed, all encrypted settings (API keys, webhook secrets, SMTP passwords, SSO client secrets, and 2FA secrets) become unreadable. The application will silently use corrupted values, causing payment processing, email delivery, SSO login, and 2FA to fail.
+The `APP_KEY` is the key Vale uses to encrypt stored passwords and API keys. If it is lost or changed, for example after moving to a new server, those settings become unreadable: payments, emails, social login and two-factor authentication stop working until they are entered again.
 
 ::: tip Logins
 User logins with their passwords will keep working, so you should not worry about being completely locked out.
@@ -85,10 +97,9 @@ User logins with their passwords will keep working, so you should not worry abou
 
 ### Recovery Steps
 
-1. **Generate a new APP_KEY:** follow [CLI Commands → `key:generate`](./cli/maintenance#key-generate). It displays a new key and lists all settings that must be re-entered.
+1. **Try to get the old key back first.** If you have a backup of the `.env` file, ask your host to restore the `APP_KEY` from it. Everything works again right away and you can skip the rest.
 
-2. **Update `.env` manually:**
-   Open `.env` in a text editor and replace the `APP_KEY` value with the new key.
+2. **Otherwise ask your host for a new key.** They follow [CLI Commands → `key:generate`](./cli/maintenance#key-generate), which shows a new key and lists every setting that must be entered again, and put the key into the `.env` file.
 
 3. **Re-enter affected settings:**
    Go to **Settings** in the admin panel and re-enter:
@@ -99,24 +110,19 @@ User logins with their passwords will keep working, so you should not worry abou
 
 4. **2FA Recovery:**
    Users with two-factor authentication enabled will lose access. They can:
-   - Use the emergency password reset endpoint if configured
+   - Use the emergency password reset if your host has set it up
    - Contact an administrator to disable 2FA for their account
 
-5. **Permanent address loss (read-only):**
-   Encrypted **order and customer addresses** (name, phone, street, company) can
-   no longer be decrypted with a new `APP_KEY`. These cannot be re-entered from
-   the CLI; they become permanently unreadable and must be re-submitted by the
-   customer. This only applies when `ENCRYPT_PII=true`; if encryption was off,
-   address data is stored in plaintext and unaffected.
+5. **Addresses may be lost.** If address encryption was on (`ENCRYPT_PII=true`), the names and addresses in existing orders and customer accounts stay unreadable with a new key. Customers have to enter them again. If it was off, addresses are not affected.
 
-6. **Verify:** run the health check under [CLI Commands → `doctor`](./cli/maintenance#doctor) and check that all encrypted settings pass validation.
+6. **Verify:** ask your host to run the [health check](./cli/maintenance#doctor); it confirms that all encrypted settings are readable.
 
 ::: warning Backups
-Always keep a backup of your `.env` file in a secure location. The `APP_KEY` cannot be recovered if lost.
+Ask your host to keep a backup of the `.env` file in a secure location. The `APP_KEY` cannot be recovered if lost.
 :::
 
 ::: tip See also
-See [CLI Commands](././cli) for more information about the doctor command.
+See [CLI Commands](./cli) for more information about the doctor command.
 :::
 
 ::: tip STILL STUCK?

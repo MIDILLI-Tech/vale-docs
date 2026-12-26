@@ -1,77 +1,63 @@
 # Automations
 
-Build automated email workflows that run in the background, triggered by subscriber behaviour, purchases, or tags.
+Send a series of emails automatically, for example a welcome series after someone subscribes. You write the emails once; Vale sends each one at the right time.
 
-## Visual Automation Builder
+::: warning CRON REQUIRED
+Automations only send while scheduled tasks are running. If they are off, the Automations page shows a warning with a link to [Maintenance → Scheduled Tasks](../settings/maintenance#scheduled-tasks-cron).
+:::
 
-Go to **Newsletter → Automations** and click **New Automation** to open the drag-and-drop workflow canvas.
+## Create an Automation
 
-Each automation consists of a **Trigger**, followed by a chain of **Steps**.
+1. Go to **Newsletter → Automations** and click **New Automation**.
+2. Give it a name and choose a **Trigger**.
+3. Click **Add Step** for every email you want to send, and set how long to wait before each one.
+4. Save, then switch the automation to **Active** in the list.
 
 ## Triggers
 
-Choose what starts the automation:
-
-| Trigger | Description |
+| Trigger | When it starts |
 |---|---|
-| **Subscriber joins list** | Fires when anyone subscribes via a form or import |
-| **Tag added** | Fires when a specific tag is applied to a subscriber |
-| **Order placed** | Fires when a customer completes checkout |
-| **Order status changes** | E.g., fires when order moves to *Shipped* |
-| **Subscription started** | Fires when a membership plan is activated |
-| **Segment match** | Fires when a subscriber enters a saved segment |
+| **New subscriber confirms (double opt-in)** | A new subscriber confirms their email address. Optionally limit it to one form, or to subscribers who have any or all of the tags you enter. |
+| **Tag is assigned to subscriber** | A form adds the tag you enter to a subscriber. Paid orders assign the tag `customer`, so use that tag to follow up on purchases. |
+| **Manual enrollment only** | Never starts by itself. |
 
-## Step Types
+When you add or import subscribers by hand, the **Enroll in automations** checkbox decides whether they start the *New subscriber* automations too.
 
-Add steps after the trigger to build your workflow:
+A subscriber goes through the same automation only once.
 
-- **Send Email**: Compose and send an email to the subscriber. Supports personalization placeholders with fallback values (see [Newsletter](./newsletter#personalization-reference)).
-- **Wait / Delay**: Pause the automation for a fixed duration (minutes, hours, or days) before continuing.
-- **Add Tag**: Apply one or more tags to the subscriber.
-- **Remove Tag**: Remove one or more tags from the subscriber.
-- **Condition**: Branch the workflow with an if/else split based on subscriber data or activity (e.g., *did they open the last email?*, *do they have the tag "VIP"?*, *have they placed an order?*).
+## Steps
 
-## Enrollment
+Each step is one email:
 
-- **Automatic**: Subscribers are enrolled as soon as they match the trigger.
-- **Segment-Based Criteria**: Restrict enrollment to subscribers who also match a saved [Segment](./newsletter#tag-based-segmentation). Only those who satisfy both the trigger and the segment conditions will enter the automation.
-- **Segment Exit Conditions**: Automatically remove a subscriber from an active automation when they enter or leave a specific segment (e.g., stop a re-engagement sequence the moment they place an order).
-- **Manual Removal**: Unenroll individual subscribers from an active automation at any time from the enrollment list.
-- **Prevent Re-enrollment**: Optionally block subscribers from entering the same automation more than once.
+- **Send after**: how long to wait — minutes, hours, days or weeks. The first step counts from the subscription, every later step from the previous one.
+- **Subject** and **Email Body**: written in the block editor. [Placeholders](./newsletter#personalization-reference) such as the subscriber name work in both.
+- **A/B Test Step**: send two versions of the email and choose what share of subscribers gets variant B.
+- **Segmentation**: send the step only to subscribers who match, for example by number of orders, amount spent, days since the last purchase, or open and click rate. Everyone else skips this email and continues with the next step.
 
-## Automation Status
+Use the arrows to change the order of the steps. **Step Stats** shows opens and clicks for each email; you can switch open and click tracking off per automation.
 
-Each automation can be toggled **Active** or **Paused**. Pausing stops new enrollments and halts processing of pending steps. Existing subscribers resume when the automation is reactivated.
+## Pause or Stop
 
-## Common Use Cases
+- **Pause** stops new enrollments and holds back all pending emails. Activate the automation again to continue where it stopped.
+- Subscribers who unsubscribe leave the automation automatically.
+- **Clone** copies an automation with all its steps, a safe way to try out changes.
+- **Delete** removes the automation; enrolled subscribers receive no further emails.
 
-### Welcome Series
-Trigger: *Subscriber joins list*
-1. Immediately send a welcome email
-2. Wait 2 days → send a "Getting Started" guide
-3. Wait 5 days → send a featured product or offer
+## Examples
 
-### Post-Purchase Follow-up
-Trigger: *Order placed*
-1. Wait 1 day → send a thank-you email with order details
-2. Wait 7 days → ask for a product review
-3. Wait 14 days → offer a discount code for their next purchase
+### Welcome series
+Trigger: *New subscriber confirms*
+1. Send immediately: a welcome email
+2. After 2 days: a "Getting Started" guide
+3. After 5 days: a featured product or offer
 
-### Re-engagement
-Trigger: *Segment match* (subscribers inactive for 60+ days)
-1. Send a "We miss you" email
-2. Wait 3 days
-3. Condition: *Opened last email?*
-   - **Yes** → Remove `inactive` tag, end automation
-   - **No** → Send a final offer → Wait 7 days → Add tag `dormant`
-
-### Membership Onboarding
-Trigger: *Subscription started*
-1. Immediately send a welcome email with login link
-2. Wait 1 day → send a feature walkthrough
-3. Add tag `member-onboarded`
+### Follow-up after a purchase
+Trigger: *Tag is assigned*, tag `customer`
+1. After 1 day: a thank-you email
+2. After 7 days: ask for a product review
+3. After 14 days: a discount code, limited with **Segmentation** to customers with one order
 
 ::: tip SEE ALSO
-- Set up subscriber [Segments](./newsletter#tag-based-segmentation) to use as enrollment filters.
-- Configure transactional email drivers in [Mail Settings](../settings/mail).
+- [Newsletter](./newsletter): subscribers, tags and one-off campaigns.
+- [Mail Settings](../settings/mail): configure how emails are sent.
 :::

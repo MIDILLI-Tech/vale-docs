@@ -66,20 +66,24 @@ Vale only chooses which snippet is served; it does not change your ad network's 
 
 ## Collaboration
 
-Lets several admins edit the same page or post at the same time. It needs a small collaboration server (Hocuspocus); the Docker image and the full setup live in the [developer guide](../../developer/collaboration).
+Lets several admins edit the same page or post at the same time. It needs a small extra server, which your host or developer sets up once with the [collaboration guide](../../developer/collaboration). They give you the address and the secret to enter here.
 
 - **Enable collaboration**: Turns real-time editing on for the block editor. Off by default; when off nothing about the editor changes.
 - **Server**: Which collaboration server to use. Only **Private server (self-hosted)** ships today; more options can be added later.
-- **Server URL**: WebSocket address of the collaboration server, for example `ws://localhost:1234`. A site served over HTTPS must use `wss://` — browsers block plain `ws://` on secure pages.
-- **Shared secret**: Optional, but it must match `COLLAB_SECRET` or one of the `COLLAB_SECRETS` entries on the server. Each installation can use its own token, bound to its room prefix. Leaving both sides empty accepts any client that can reach the port — only acceptable for a local trial.
-- **Room prefix**: Optional. Prepends a namespace to every room name (`site-a/admin/pages/5/edit`) so several Vale sites can share one collaboration server without opening each other's documents. When the server binds a token to a tenant, this value must match that tenant name.
-- **Test connection**: Checks the address currently typed in the form from the server (one second timeout) and reports whether it accepts connections. The shared secret is verified when an editor connects, not by the test.
+- **Server URL**: The address you were given. It starts with `wss://`.
+- **Shared secret**: The password for the collaboration server. Always set one on a live site; without it anyone who can reach the server could join.
+- **Room prefix**: Only needed when several Vale sites share one collaboration server. Leave it empty otherwise.
+- **Test connection**: Checks whether the address accepts connections. A wrong secret only shows up when you open the editor.
+
+::: tip FOR SYSADMINS
+The server is Hocuspocus; its Docker image is part of Vale. The shared secret must match `COLLAB_SECRET` or one of the `COLLAB_SECRETS` entries, and a tenant-bound token requires the matching **Room prefix**. Plain `ws://` works only for local trials, because browsers block it on HTTPS sites. See the [collaboration guide](../../developer/collaboration).
+:::
 
 Behavior once enabled:
 
-- Collaboration applies to **saved** records (post, page, product edit screens). New content stays single-user until it is saved for the first time, because the shared room needs a record ID.
+- Collaboration applies to **saved** records (post, page, product edit screens). New content stays single-user until it is saved for the first time.
 - Remote editors appear as colored carets with their name.
-- **Draft recovery is paused while collaboration is active** — a browser-local draft cannot be merged into a shared document. The editor instead keeps a local copy of the room: after a reload, a closed tab or a server outage, a banner offers to restore or discard it. The copy is dropped when the record was saved elsewhere. Create screens still recover drafts normally.
+- **Draft recovery is paused while collaboration is active** — instead the editor keeps its own local copy: after a reload, a closed tab or a server outage, a banner offers to restore or discard it. The copy is dropped when the record was saved elsewhere. Create screens still recover drafts normally.
 - Saving still uses the normal form button; two people saving at the same moment behave exactly as before (the last save wins for the whole content field).
 - The dashboard warns when collaboration is on but the URL is empty, or when the address does not accept a connection within one second (checked at most every five minutes).
 - If the server cannot be reached, the saved content still appears in the editor after a short delay and editing continues locally; nothing is saved until you press the save button.

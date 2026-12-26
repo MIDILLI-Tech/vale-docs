@@ -203,67 +203,20 @@ Access control applies to both the standalone form URL and the shortcode embed. 
 
 ## Submissions
 
-All form data is saved in the database. You can view, export, or delete submissions from the **Forms → Submissions** panel.
+Every submission is saved in Vale. You can view, export, or delete submissions from the **Forms → Submissions** panel.
 
 ## Exporting Submissions
 
 Open **Forms → Submissions** and use **Export CSV** or **Export JSON** at the top of the screen. The download covers the form you are viewing together with its translations, and follows the language tab you are on: **All Languages** puts the whole translation group in one file, while a single-language tab keeps the file to that form. Files are named after the form slug and the export date, for example `form-contact-us-submissions-2026-11-23.csv`.
 
-Every export is built from the current form definition rather than from the stored answers. A column exists only for a field that is still in the form, so answers recorded under a field that was later deleted or renamed are dropped, and Static Text blocks never become a column. Each row also carries the form name and language, which keeps submissions from different translations apart in the same file.
+- **CSV** opens in Excel, LibreOffice or Google Sheets: one row per submission, one column per field, plus the date, IP address and read status.
+- **JSON** is meant for scripts and other programs. The exact structure is described in [Developer → REST API](../developer/api#submission-export-format).
 
-- **CSV** — one row per submission with the `ID`, `Form`, `Language` and then one column per field, headed by the field label, followed by `Submitted At`, `IP Address`, `User Agent` and `Read` (`1` or `0`). Multi-value answers such as checkboxes are joined with `, `. The file is UTF-8 with a BOM so spreadsheet apps detect the encoding, and cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return are prefixed with an apostrophe to prevent formula injection.
-- **JSON** — one object with `form` (`id`, `name`, `slug`, `language`), `exported_at` in ISO 8601, `fields` (each field's `name` and `label` in display order) and `submissions`. Each submission carries `id`, `form`, `created_at`, `is_read`, `ip_address`, `user_agent`, and its answers under `data`, keyed by field name, so a script can read values without matching labels.
-- Exports contain personal data such as IP addresses and user agents. Store and share the files according to your privacy policy.
+Exports contain only fields that are still part of the form. If you delete or rename a field, its earlier answers no longer appear in the file, so export first.
 
-### CSV example
-
-A contact form with **Name**, **Email** and **Message** fields exports like this (the BOM is not shown):
-
-```csv
-ID,Form,Language,Name,Email,Message,Submitted At,IP Address,User Agent,Read
-42,Contact us,en,Jane Doe,jane@example.com,Hello!,2026-11-23 10:14:02,203.0.113.24,Mozilla/5.0 (Windows NT 10.0; Win64; x64),1
-```
-
-### JSON example
-
-The same submission as JSON, including the form metadata and the field list a script needs to interpret `data`:
-
-```json
-{
-  "form": {
-    "id": 7,
-    "name": "Contact us",
-    "slug": "contact-us",
-    "language": "en"
-  },
-  "exported_at": "2026-11-23T10:20:31+00:00",
-  "fields": [
-    { "name": "name", "label": "Name" },
-    { "name": "email", "label": "Email" },
-    { "name": "message", "label": "Message" }
-  ],
-  "submissions": [
-    {
-      "id": 42,
-      "form": {
-        "id": 7,
-        "name": "Contact us",
-        "slug": "contact-us",
-        "language": "en"
-      },
-      "created_at": "2026-11-23T10:14:02+00:00",
-      "is_read": true,
-      "ip_address": "203.0.113.24",
-      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-      "data": {
-        "name": "Jane Doe",
-        "email": "jane@example.com",
-        "message": "Hello!"
-      }
-    }
-  ]
-}
-```
+::: warning PERSONAL DATA
+Exports contain personal data such as IP addresses. Store and share the files according to your privacy policy.
+:::
 
 ## Spam Protection
 
@@ -282,54 +235,14 @@ Vale includes several captcha options that can be enabled per form:
 
 ## External Form Submissions
 
-Forms can accept submissions from external websites or JavaScript applications via a JSON API endpoint. This must be enabled per-form: open the form editor and toggle **Allow External Submissions**.
+A form can also be filled in on another website, for example a landing page that does not run on Vale.
 
-### Endpoint
+1. Open the form editor and turn on **Allow External Submissions**.
+2. Under **Allowed Domains**, enter the websites that may send the form, one per line and without `https://` (for example `example.com`). Subdomains are included. If you leave the list empty, any website may send it.
+3. Save, then click **Copy Code** next to the embed code and paste it into the other website.
 
-```
-POST /api/form/{slug}
-Content-Type: application/json
-```
+Visitors see the success or error message right in the page, without a reload. Required fields and the honeypot work as they do on your own site.
 
-### Authentication (Optional)
-
-Pass an API token with the `submit:forms` ability to bypass the domain restriction and the registered-user/membership-tag checks. If no token is provided, the request is validated against the **Allowed Domains** list instead.
-
-> A token does **not** grant submission when **Allow External Submissions** is disabled; that toggle is always enforced first.
-
-### Domain Restrictions
-
-In the form editor, enter a list of allowed domains (e.g. `example.com`). Subdomains are automatically permitted. If the list is empty and no token is used, any origin is accepted.
-
-### Request Body
-
-Field values must be nested under a `fields` key (see the developer API reference for the exact shape). Form-encoded bodies are also supported.
-
-```json
-{
-  "fields": {
-    "name": "Jane Doe",
-    "email": "jane@example.com",
-    "message": "Hello!"
-  }
-}
-```
-
-Form-encoded bodies are also supported with the same `fields[name]` nesting.
-
-### Response
-
-Successful submissions return a success message; errors return a failure message.
-
-### Spam Protection
-
-- **Honeypot**: Include the form's configured honeypot field in the body with an empty value. A non-empty value silently discards the submission.
-- **Required fields**: Defined per-field in the form editor. Missing required fields return an error listing the missing field labels.
-
-### JavaScript Embed Code
-
-When **Allow External Submissions** is enabled, the form editor shows a ready-to-use embed code snippet. Click **Copy Code** to copy it, then paste it into any external website. The code submits without page reload and displays success/error messages inline.
-
-::: tip SEE ALSO
-- [Developer → REST API](../developer/api): API tokens, abilities and the full `/api/v1` endpoint reference.
+::: tip FOR DEVELOPERS
+To send submissions from your own code instead of the embed snippet, see [Developer → REST API → Forms](../developer/api#forms).
 :::

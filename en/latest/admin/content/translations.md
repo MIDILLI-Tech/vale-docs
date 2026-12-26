@@ -160,7 +160,7 @@ The site language and the admin panel language are two separate settings under *
 - **Default Site Language** — the language of the site and of new content (posts, pages, products, categories, tags, menus).
 - **Admin Interface Language** — the language of the admin panel only. An English admin panel on a Turkish site still creates Turkish content.
 
-During installation the language you pick is saved as `APP_LOCALE` in `.env` and as the site's default language, so both start in your language. Changing one setting later never changes the other, and neither overrides the visitor's front-end language detection.
+Both start in the language you pick during installation. Changing one setting later never changes the other, and neither overrides the visitor's front-end language detection.
 
 ::: tip SEE ALSO
 - [Environment Variables](../../developer/env): `APP_LOCALE`.

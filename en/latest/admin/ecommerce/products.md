@@ -222,6 +222,10 @@ To import the same CSV from the terminal, use the [`import:products`](../system/
 
 ### CSV Columns
 
+Only **name** is required. Leave out any column you do not need; the template shows how each one is filled in.
+
+::: details Show all columns
+
 | Column | Description |
 |--------|-------------|
 | `name` | Product name (required) |
@@ -234,10 +238,16 @@ To import the same CSV from the terminal, use the [`import:products`](../system/
 | `sale_price` | Sale price |
 | `sale_price_start` / `sale_price_end` | Sale window (ISO 8601 datetime or empty) |
 | `short_description` / `description` | Product summaries |
-| `stock_quantity` / `stock_status` | Inventory (`in_stock`, `out_of_stock`, `backorder`) |
+| `stock_quantity` / `stock_status` | Inventory (`in_stock`, `out_of_stock`, `on_backorder`) |
 | `weight`, `length`, `width`, `height`, `dimensions` | Shipping dimensions |
 | `featured_image_id` | Existing media library ID |
-| `featured_image_url` | Image URL: downloaded when `--import-media` is used |
+| `featured_image_url` | Image URL: downloaded when image download is switched on |
+| `unit` / `base_amount` | Unit price: unit and content amount |
+| `manufacturer_name` / `manufacturer_address` | Manufacturer details |
+| `eu_responsible_name` / `eu_responsible_address` | Responsible person in the EU |
+| `country_of_origin` | Two-letter country code |
+| `safety_warnings`, `min_age`, `batch_number`, `warranty_months` | Product safety and warranty |
+| `digital_waiver` | `1` to ask for the digital withdrawal waiver at checkout |
 | `gallery` | JSON array of image URLs |
 | `shipping_class` | `use_global`, `free`, or `custom` |
 | `shipping_cost` | Flat shipping cost |
@@ -259,16 +269,17 @@ To import the same CSV from the terminal, use the [`import:products`](../system/
 | `variations` | JSON array of variation objects (see below) |
 | `created_at` / `updated_at` | Timestamps (optional) |
 
-### Variations JSON
-
 The `variations` column contains a JSON array where each object represents one variation (SKU, price, stock, attributes like Color/Size, image, download and shipping overrides). See the template's example row for the exact shape.
+
+:::
 
 ### Behavior
 
 - **New products** are created with the provided slug (auto-suffixed if it already exists).
-- **Existing products** are skipped unless **Update Existing** is checked. When updating, all editable fields are overwritten, categories and gallery are replaced, and old variations are removed before new ones are inserted.
+- **Existing products** are skipped unless **Update Existing** is checked. A product is recognized by its slug, or by its SKU when the slug is empty.
+- **Only the columns in your file change.** A file with just `slug` and `price` updates the prices and leaves everything else as it is.
 - **Categories** in `category_ids` are resolved by ID or by slug. Missing slugs are left unmatched (no auto-creation in the generic importer).
-- **Images** in `featured_image_url`, `gallery`, and `download_files` are only fetched when **Import Media** is checked. URLs to private or loopback addresses are blocked.
+- **Images** in `featured_image_url`, `gallery`, and `download_files` are only fetched when **Import Media** is checked; otherwise the existing images and files stay.
 
 ## Import Products from Marketplaces
 

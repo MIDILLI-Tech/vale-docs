@@ -71,7 +71,7 @@ HTML pages are not dropped only by these buttons. Content changes invalidate the
 |--------|-------------|
 | **Clear Page Cache** | Removes all cached HTML files. Next request to each URL regenerates the cache. |
 | **Clear Data Cache** | Removes query-result and object caches. Useful after bulk data changes. |
-| **Warm Cache** | Pre-compiles the dependency container and Twig templates, then warms the configured view cache. |
+| **Warm Cache** | Prepares the cache in advance, so the first visitor after a cache clear does not have to wait. |
 | **Rebuild Application Container** | Clears the old application cache used to load services and rebuilds it. Use this when an update has completed but the admin still appears to be running an older version. |
 
 Vale's built-in updater clears caches automatically after a successful update, so you normally do not need to run this manually. If the site still shows old behavior after an update, use **Rebuild Application Container** and restart your PHP setup if script caching is enabled.

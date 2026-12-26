@@ -47,9 +47,9 @@ Each API driver shows a **Get your API key here** link pointing at the provider'
 
 ### Batch Sending & Queue
 
-Campaign emails always go out in small groups (called **chunks**: e.g. 100 recipients at a time) through a queue (`queued` → `processing` → `sent`), this flow cannot be disabled, see [Queued & Batch Sending](../marketing/newsletter#queued-batch-sending). **Use provider bulk API** only controls *how* each group is dispatched: when enabled, the mail provider receives the whole group in a single request (or over one kept-open connection); when disabled, every email in the group is sent one by one. Set **Max Batch Chunk Size** to control how many emails each cron cycle processes. The effective group size is capped per provider:
+Campaign emails always go out in small groups, for example 100 recipients at a time; see [Queued & Batch Sending](../marketing/newsletter#queued-batch-sending). **Use provider bulk API** only controls *how* a group is sent: when enabled, the mail provider receives the whole group at once, which is faster; when disabled, the emails are sent one by one. Set **Max Batch Chunk Size** to choose the group size. Each provider has an upper limit:
 
-| Mail provider | Max per cycle |
+| Mail provider | Largest group |
 |--------|---------------|
 | Mailgun / SendGrid / Log | 1000 |
 | SMTP | 500 |
@@ -57,7 +57,7 @@ Campaign emails always go out in small groups (called **chunks**: e.g. 100 recip
 | PHP mail() | 50 |
 
 ::: warning CRON REQUIRED
-Grouped delivery runs on cron. If no cron mode is configured, queued campaigns stall in `queued`/`processing`, the settings page shows an amber warning under the batch toggle. Enable a cron mode in [Maintenance → Scheduled Tasks](./maintenance#scheduled-tasks-cron).
+Campaigns are sent by the scheduled tasks. Without them, campaigns stay queued and never go out; the settings page shows an amber warning in that case. Enable a cron mode in [Maintenance → Scheduled Tasks](./maintenance#scheduled-tasks-cron).
 :::
 
 You only need to enter your API key (plus domain for Mailgun), provider addresses are built in, nothing else to configure.

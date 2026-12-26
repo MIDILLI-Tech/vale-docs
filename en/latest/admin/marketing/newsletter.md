@@ -28,7 +28,7 @@ If a subscriber has an active membership subscription, you must **Cancel** or **
 Clicking **Cancel** on a subscriber with an active membership subscription will:
 
 1. Notify the payment gateway to stop renewals. The subscription remains active until the end of the current billing period.
-2. Update the subscription status to *Cancelling* in the database.
+2. Show the subscription as *Cancelling*.
 3. Cancel any pending orders linked to that subscription.
 
 No email is sent to the subscriber. Use this when the subscriber has requested cancellation but should retain access until their paid period ends.
@@ -42,7 +42,7 @@ For PayPal subscriptions, cancellation is always immediate because PayPal does n
 Clicking **Terminate** on a subscriber with an active membership subscription will:
 
 1. Cancel the payment agreement at the gateway (Stripe or PayPal) immediately. No refund is issued.
-2. Update the subscription status to *Cancelled* in the database.
+2. Show the subscription as *Cancelled*.
 3. Cancel any pending orders linked to that subscription.
 4. Remove the membership plan tag from the subscriber.
 5. Send a cancellation email to the subscriber.
@@ -54,7 +54,7 @@ During termination, you are prompted with an **optional message** field. If you 
 | | Cancel | Terminate |
 |---|---|---|
 | **Gateway** | Stripe: period-end · PayPal: immediate | Immediate |
-| **Subscription status** | `cancelling` | `cancelled` |
+| **Subscription status** | Cancelling | Cancelled |
 | **User access** | Until end of billing period | Ends immediately |
 | **Email sent** | No | Yes (cancellation email) |
 | **Plan tag** | Kept until period ends | Removed immediately |
@@ -129,16 +129,12 @@ Common placeholders include the subscriber name, email address, unsubscribe link
 
 Large campaigns are not sent in one go. Instead of emailing everyone at once, Vale splits the recipient list into small groups and sends one group at a time, in the background.
 
-::: tip WHAT IS A "CHUNK"?
-A **chunk** is simply one small group of emails, for example, 100 recipients out of 5,000. Vale sends one chunk, pauses, then continues with the next, so large mailings never overload your server or hit provider rate limits.
-:::
+When you hit **Send**, the campaign is queued and the next group goes out every time the scheduled tasks run, until every matching subscriber is covered. A mailing to 5,000 people with groups of 100 therefore takes 50 runs. This keeps large mailings from overloading your server or your mail provider.
 
-When you hit **Send**, the campaign is queued and each cron run dispatches the next group until every matching subscriber is covered. This queue flow always applies and cannot be turned off:
-
-- **Chunk size** is controlled by **Settings → Mail → Batch Sending & Queue → Max Batch Chunk Size**. It is capped per mail provider (see the settings page for the per-provider limits).
-- Disabling **Use provider bulk API** does **not** disable queueing. It only switches each group from the provider's one-request bulk delivery to sending emails one by one. The campaign still needs cron.
-- **Cron is required**: without a cron mode, queued campaigns never progress. If cron is off, the Mail settings page shows an inline warning next to the batch toggle.
-- Progress survives between runs: if a run is interrupted, the next cycle resumes where it left off. You can also trigger the next chunk manually with the **Resume** button. **Resend** resets progress and starts over; **Clone** copies content and targeting into a fresh draft without delivery stats.
+- **Group size** is set under **Settings → Mail → Batch Sending & Queue → Max Batch Chunk Size**. Each mail provider has its own upper limit.
+- Disabling **Use provider bulk API** does **not** disable queueing. The emails of a group are then sent one by one instead of all at once.
+- **Scheduled tasks must be on**, otherwise queued campaigns never go out. The Mail settings page warns you if they are off.
+- If sending is interrupted, it continues where it left off. The **Resume** button sends the next group right away. **Resend** resets progress and starts over; **Clone** copies content and targeting into a fresh draft without delivery stats.
 
 ::: tip SEE ALSO
 - [Mail Settings](../settings/mail#batch-sending-queue): configure batch size and API keys.

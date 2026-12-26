@@ -9,7 +9,7 @@ Go to **Content Types → Add New** and fill in:
 | Field | Description |
 |---|---|
 | **Name** | Human-readable label shown in the admin sidebar (e.g. `Portfolio`) |
-| **Slug** | URL-safe type identifier (e.g. `portfolio`). Used in public URLs and the database |
+| **Slug** | URL-safe type identifier (e.g. `portfolio`). Used in public URLs |
 | **Description** | Optional note shown only in the admin panel |
 | **URL Prefix** | Optional namespace before the type slug (e.g. `d` → `/d/portfolio/my-item`). Leave empty for `/{type-slug}/my-item` |
 | **Icon** | Sidebar icon for this type in the admin panel |
