@@ -19,11 +19,20 @@ Automations only send while scheduled tasks are running. If they are off, the Au
 |---|---|
 | **New subscriber confirms (double opt-in)** | A new subscriber confirms their email address. Optionally limit it to one form, or to subscribers who have any or all of the tags you enter. |
 | **Tag is assigned to subscriber** | A form adds the tag you enter to a subscriber. Paid orders assign the tag `customer`, so use that tag to follow up on purchases. |
-| **Manual enrollment only** | Never starts by itself. |
+| **Manual enrollment only** | Never starts by itself. You choose who gets it, see [Enroll Subscribers by Hand](#enroll-subscribers-by-hand). |
 
 When you add or import subscribers by hand, the **Enroll in automations** checkbox decides whether they start the *New subscriber* automations too.
 
 A subscriber goes through the same automation only once.
+
+## Enroll Subscribers by Hand
+
+Create an automation with the trigger **Manual enrollment only**, add at least one step and set it to **Active**. Then go to **Newsletter → Subscribers**:
+
+- **One subscriber**: open the subscriber with **Edit**, or add a new one, choose the automation under **Manual automation** and save.
+- **Several subscribers**: tick them, click **Enroll in automation…** in the bar that appears, choose the automation and click **Enroll**.
+
+Only active subscribers can be enrolled. Vale skips everyone else, as well as subscribers who went through the automation before, and tells you how many were skipped.
 
 ## Steps
 
