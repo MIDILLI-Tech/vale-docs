@@ -8,18 +8,17 @@ Control how visitors interact with your content through comments and captcha pro
 
 ## Comment System
 
-Choose which comment platform to use under **[Settings](./) → Discussion → [Comment System](./discussion#comment-system)**. Four options are available:
+Choose which comment platform to use under **[Settings](./) → Discussion → [Comment System](./discussion#comment-system)**. Three options are available:
 
 | System | Type | Requirements |
 |--------|------|-------------|
 | **Local** | Built-in (default) | None |
 | **Disqus** | Third-party hosted | Disqus Shortname |
 | **Giscus** | GitHub Discussions | Public GitHub repo with Discussions enabled |
-| **Facebook** | Facebook social plugin | Facebook App ID |
 
 ### Consent and third-party comments
 
-Every third-party system is rendered as a **Load comments** card: no request goes to the provider before the visitor clicks. When the [cookie consent banner](./consent) is on, **Disqus** and **Facebook** also wait for the **Marketing** category — those two set their own cookies and may use data for advertising, so a visitor who rejects marketing sees a **Cookie settings** button instead until they accept. **Giscus** is not gated: it is a cookie-free GitHub Discussions frontend, so the click alone loads it.
+Every third-party system is rendered as a **Load comments** card: no request goes to the provider before the visitor clicks. When the [cookie consent banner](./consent) is on, **Disqus** also waits for the **Marketing** category — it sets its own cookies and may use data for advertising, so a visitor who rejects marketing sees a **Cookie settings** button instead until they accept. **Giscus** is not gated: it is a cookie-free GitHub Discussions frontend, so the click alone loads it.
 
 ### Local
 
@@ -51,9 +50,9 @@ Select **Giscus** and configure the following fields:
 
 You can use the quick access link directly in the admin settings panel to retrieve your repository and category IDs.
 
-### Facebook Comments
-
-Select **Facebook** and enter your **Facebook App ID**. You can generate one from the provider's developer console using the quick access link in the settings panel. The Facebook Comments SDK loads and associates threads with the page URL.
+::: info USED FACEBOOK COMMENTS BEFORE?
+Facebook shut down its comments plugin for websites on 10 February 2026, so Vale no longer offers it. If your site still had it selected, posts show no comments until you choose another system here and save.
+:::
 
 ::: tip NOTE
 Star ratings and product reviews are configured under **[E-Commerce](./ecommerce/) → [Product](./ecommerce/product#product)**.

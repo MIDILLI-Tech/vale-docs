@@ -14,13 +14,14 @@ Vale fires outgoing HTTP requests to your endpoints when internal events occur. 
 | `order.status_changed` | Any order status transition |
 | `post.created` | A post, page, or custom content type is created (any status) |
 | `post.published` | A post first goes live |
-| `post.updated` | An existing published post is saved |
+| `post.updated` | An existing post, page, or custom content type is saved (any status) |
+| `post.deleted` | A post, page, or custom content type is permanently deleted |
 | `product.created` | A product is created |
 | `product.updated` | An existing product is updated |
 | `product.deleted` | A product is deleted |
 | `user.registered` | A new user account is created |
 | `form.submitted` | An external or internal form has been submitted |
-| `subscriber.created` | A new newsletter subscriber is added |
+| `subscriber.created` | A new newsletter subscriber is added (see [Subscriber events](#subscriber-events)) |
 
 ## Request Format
 
@@ -101,6 +102,45 @@ Notes:
 The **Test** button in **Settings → Advanced → Webhooks** fires one delivery **per subscribed event**, each with its own sample payload and `X-VL-Event` header. Results show per-event status so you can validate each event in isolation. You can also test against a form with live values without saving the webhook first.
 
 Placeholders like <code v-pre>{{tags}}</code> or <code v-pre>{{items}}</code> (array values) are JSON-encoded inside the body template so the rendered body stays valid JSON.
+
+## Post events
+
+`post.created`, `post.published`, `post.updated` and `post.deleted` share one payload. They also cover pages and custom content types; check `post_content_type` to tell them apart. Publishing an existing draft fires both `post.updated` and `post.published`.
+
+**Payload (`data`):**
+
+```json
+{
+  "post_id": 12,
+  "post_title": "Hello World",
+  "post_slug": "hello-world",
+  "post_status": "published",
+  "post_content_type": "post",
+  "post_author_id": 1,
+  "post_published_at": "2026-01-31T10:30:00+00:00"
+}
+```
+
+`post.deleted` describes the item as it was just before it was removed; the ID no longer resolves over the API. Moving an item to the trash is a status change and fires `post.updated`.
+
+## Subscriber events
+
+`subscriber.created` fires **once per new address**, no matter how it was added: newsletter form, form builder, account registration, membership checkout, admin panel or REST API. CSV imports do not fire it.
+
+With double opt-in the event is sent at sign-up, so `subscriber_status` is `pending`; confirming the address later sends no second event. Do not treat a `pending` subscriber as consent to receive mail.
+
+**Payload (`data`):**
+
+```json
+{
+  "subscriber_id": 31,
+  "subscriber_email": "john@example.com",
+  "subscriber_name": "John",
+  "subscriber_status": "pending",
+  "subscriber_tier": "free",
+  "subscriber_tags": ["newsletter"]
+}
+```
 
 ## Product events
 

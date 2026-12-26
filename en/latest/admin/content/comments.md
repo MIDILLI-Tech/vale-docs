@@ -2,7 +2,7 @@
 
 Engage with your audience by enabling comments on your posts and products.
 
-Vale supports four comment systems: **Local** (built-in), **Disqus**, **Giscus** (GitHub Discussions), and **Facebook Comments**. Choose your platform in [Discussion Settings](../settings/discussion#comment-system).
+Vale supports three comment systems: **Local** (built-in), **Disqus** and **Giscus** (GitHub Discussions). Choose your platform in [Discussion Settings](../settings/discussion#comment-system).
 
 ## Moderation
 

@@ -88,12 +88,16 @@ php vale user:delete --email=user@example.com
 
 # Permanent delete
 php vale user:delete --email=user@example.com --force
+
+# Permanent delete, handing posts and media to another user
+php vale user:delete --email=user@example.com --force --reassign-to=editor@example.com
 ```
 
 | Option | Description |
 |---|---|
 | `--email` | User email address |
 | `--force` | Permanently delete without confirmation |
+| `--reassign-to` | Email of the user who takes over posts and media. Required with `--force` when the user owns any; the command refuses to run without it |
 | `--dry-run` | Show whether the user would be permanently deleted or anonymized, without changing anything |
 
 ::: tip Default behavior
@@ -101,7 +105,7 @@ Without `--force`, the account is **anonymized** (name becomes "Deleted User", e
 :::
 
 ::: warning Hard delete
-Use `--force` only when you want to permanently remove the user and all associated data without keeping any records.
+Use `--force` only when you want to remove the account itself. Posts and media are never deleted along with it: name their new owner with `--reassign-to`.
 :::
 
 ::: tip CLI-created users are verified

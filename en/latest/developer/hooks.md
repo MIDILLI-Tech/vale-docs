@@ -94,8 +94,14 @@ All actions pass a typed entity as their first argument.
 | `order.shipped` | `Order $order` | Tracking number added / status set to shipped |
 | `post.created` | `Post $post` | Post/page/CPT saved for the first time |
 | `post.published` | `Post $post` | Post first goes live (status → published) |
+| `post.updated` | `Post $post` | Existing post/page/CPT saved |
+| `post.deleted` | `Post $post` | Post/page/CPT permanently deleted; the entity is the last known state |
+| `product.created` | `Product $product` | Product created |
+| `product.updated` | `Product $product` | Product saved, or changed by a scheduled publish/expiry |
+| `product.deleted` | `array` (id, sku, slug) | Product deleted |
 | `form.submitted` | `array` (form_id, form_name, form_slug, submission_id, fields, ip_address, user_agent, submitted_at) | A frontend form is submitted |
 | `user.registered` | `User $user` | New user account created |
+| `subscriber.created` | `Subscriber $subscriber` | New newsletter subscriber saved, once per address (CSV import excepted) |
 
 ::: tip Webhooks vs. Actions
 Webhook delivery (outgoing HTTP calls) is already wired to `order.paid`, `order.status_changed`, `post.*`, `product.*`, `user.registered`, `form.submitted` and `subscriber.created` internally. Use actions when you need server-side PHP logic instead of (or in addition to) webhooks.

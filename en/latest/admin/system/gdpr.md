@@ -96,7 +96,7 @@ Admins can manage user accounts from **Users** in the admin panel. Each user row
 |---|---|
 | **Edit** | Open the user edit modal. |
 | **Anonymize** | Anonymize the user's data while preserving their email for record continuity. |
-| **Delete** | Hard-delete the user account. Comments are anonymized, orders are preserved. |
+| **Delete** | Permanently delete the user account. Posts and media move to you, comments are anonymized, orders are preserved. |
 
 #### Anonymize
 
@@ -104,7 +104,7 @@ The **Anonymize** action performs a privacy-preserving soft deletion: the profil
 
 #### Delete
 
-The **Delete** action performs a hard deletion: the user account is permanently removed, comments are anonymized to preserve discussion threads, orders are preserved but unlinked, and subscriptions are cancelled at the gateway.
+The **Delete** action permanently removes the user account: posts, pages and media move to the administrator who deletes it, comments are anonymized to preserve discussion threads, orders are preserved but unlinked, and subscriptions are cancelled at the gateway.
 
 ::: warning
 Deleting a user account cannot be undone. Anonymization is recommended for GDPR compliance as it preserves order history and financial records.

@@ -35,11 +35,13 @@ All API routes are prefixed with `/api/v1`.
 - `GET /api/v1/posts`: List posts. (`read:posts`)
 - `GET /api/v1/posts/{slug}`: Get a single post by slug. (`read:posts`; a draft or other unpublished status is returned only when the token also holds `write:posts`, trashed content always `404`)
 - `POST /api/v1/posts`: Create a post. (`write:posts`)
-- `PUT /api/v1/posts/{id}`: Update a post (partial payloads supported). (`write:posts`)
+- `PUT /api/v1/posts/{id}`: Update a post. Fields you leave out keep their stored value. (`write:posts`)
 - `DELETE /api/v1/posts/{id}`: Delete a post. (`delete:posts`)
 - `GET /api/v1/pages`: List pages. (`read:pages`)
 - `GET /api/v1/pages/{slug}`: Get a single page by slug. (`read:pages`; unpublished statuses follow the same `write:pages` rule)
 - `POST|PUT|DELETE /api/v1/pages[/{id}]`: Same operations for pages. (`write:pages` / `delete:pages`)
+
+The two resources are separate: `/posts` cannot change or delete a page (and the other way round), so a `write:posts` token never reaches your pages.
 
 **List filters** (`GET /api/v1/posts`, `GET /api/v1/pages`): `?status=` accepts a single status (`published`, `draft`, `scheduled`, `unlisted`, `expired`, `archived`, `trash`), a comma-separated combination (`?status=draft,scheduled`), or `all` (every status except `trash`). The default is `published`; an unknown value returns `422`. The applied filter is echoed as `meta.status`. Anything beyond `published` / `unlisted` (including `all`) requires the matching write ability (`write:posts` / `write:pages`); a read-only token gets `403`, so a `read:posts` integration only ever sees publicly readable content.
 
@@ -67,8 +69,8 @@ Creating or updating content fires the `post.created`, `post.updated` and (when 
 
 ### Products
 - `GET /api/v1/products`: List products. (`read:products`)
-- `GET /api/v1/products/{slug}`: Get product details by slug. (`read:products`)
-- `GET /api/v1/products/id/{id}`: Get product details by numeric ID. (`read:products`)
+- `GET /api/v1/products/{slug}`: Get product details by slug. (`read:products`; an unpublished product is returned only when the token also holds `write:products`)
+- `GET /api/v1/products/id/{id}`: Get product details by numeric ID. (`read:products`; same rule for unpublished products)
 - `POST /api/v1/products`: Create a new product. `name` is required; duplicate SKUs are rejected with `422`. (`write:products`)
 - `PUT /api/v1/products/{id}`: Update an existing product (partial payloads supported). (`write:products`)
 - `DELETE /api/v1/products/{id}`: Remove a product. (`delete:products`)
@@ -103,7 +105,8 @@ Creating or updating content fires the `post.created`, `post.updated` and (when 
 ```
 
 Notes:
-- `stock_status` also accepts WooCommerce spellings (`onbackorder`, `backorder`, `notify` → `on_backorder`).
+- `stock_status` also accepts WooCommerce spellings (`onbackorder`, `backorder`, `notify` → `on_backorder`). Unknown values for `stock_status` and the other fixed-choice fields are rejected with `422`.
+- `download_url` (product and variation) and variation download files are returned only to tokens with `write:products`; a read-only token does not see them, because they are the paid goods themselves.
 - `dimensions` accepts a string or a `{length, width, height}` object (normalized to `"L x W x H"`).
 - `variations[]` entries accept `sku, attributes, price, sale_price, sale_price_start/end, stock_quantity, stock_status, image, download_files, ...` (same normalization applies).
 - The response echoes `upsell_ids`, `cross_sell_ids`, `sale_price_start/end` (ATOM) and a computed `on_sale` flag, per product and per variation.
@@ -216,7 +219,7 @@ Orders are otherwise exposed via [webhooks](./webhooks#order-events) (`order.pai
 
 **Manual order creation** (`POST /api/v1/orders`)
 
-Creates an offline order, mirroring the admin **Create Order** screen. All prices for catalog items are resolved **server-side** from the current product/variation prices (sale windows honored). The total is always computed server-side and never taken from the payload:
+Creates an offline order, mirroring the admin **Create Order** screen. All prices for catalog items are resolved **server-side** from the current product/variation prices (an active sale price is used). The total is always computed server-side and never taken from the payload:
 
 ```json
 {
@@ -251,7 +254,7 @@ Rules:
 - `billing.first_name` and `billing.email` (valid format) are required; `items` must contain at least one line.
 - Each item needs `qty` (default `1`). Reference a product via `product_id` **or** `sku`, and then `name`, `price` and `sku` are filled from the catalog when omitted. An explicit `price` overrides the catalog price (negotiated manual orders). Items **without** a product reference are custom lines and require both `name` and `price`.
 - `variation_id` requires a product reference; an unknown variation fails with `422` (no silent fallback). The optional `variation` object overrides the stored variation attributes and is persisted as the item's `variation_data`.
-- `shipping` and `discount` are non-negative amounts entered by the operator. `coupon_code` is validated and consumed exactly like the admin form.
+- `shipping` and `discount` are non-negative amounts entered by the operator. `coupon_code` is validated and consumed like in the shop cart: its product and category limits decide which lines are discounted.
 - `payment_method` accepts **offline methods only**: `cash`, `manual`, `banktransfer`. Orders paid through a gateway must be created by checkout.
 - `status` is any of `pending, processing, on-hold, shipped, completed, refund_requested, refund_rejected, refunded, cancelled`. Creating an order directly in a paid status sets `paid_at` and fires the `order.paid` event (stock decrement and subscriber tagging included, same as admin).
 - Totals are stored VAT-inclusive: `total = subtotal + shipping − discount`. Manual orders carry no automatic tax extraction.
@@ -361,7 +364,9 @@ Send JSON:
 - `PUT /api/v1/subscribers/{id}`: Update a subscriber (partial payloads supported). (`write:subscribers`)
 - `DELETE /api/v1/subscribers/{id}`: Delete a subscriber. (`delete:subscribers`)
 
-Creating a subscriber fires the `subscriber.created` webhook event (payload includes `id`, `email`, `name`, `status`, `tier`, `tags`).
+Creating a subscriber fires the `subscriber.created` webhook event (see [Webhooks](./webhooks#subscriber-events) for the payload).
+
+The subscriber's `token` confirms or unsubscribes an address without a login. It is returned only to tokens with `write:subscribers`; read-only tokens get `null`.
 
 **Write payload** (all fields optional unless noted, `email` is required on create):
 ```json

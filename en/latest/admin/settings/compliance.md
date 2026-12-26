@@ -66,7 +66,7 @@ Germany requires structured e-invoices for business customers from 2027 (2028 fo
 - **Issue EN 16931 e-invoices**: turns on the extra invoice downloads — **XML** (XRechnung, UBL 2.1) and **ZUGFeRD** (PDF/A-3B with the invoice data attached). Nothing is generated while the toggle is off. See [Orders → E-Invoices](../ecommerce/orders#e-invoices-en-16931) for where the downloads appear.
 - **Invoice number prefix**: opens once the toggle is on. Numbers stay random and unique, for example `INV-9F3A1C7E5B2D4A68`; the law requires every invoice number to be unique, not a gap-free run. Changing the prefix later does not renumber invoices that already exist.
 
-Both downloads are built from the frozen invoice snapshot, so an older version of an invoice keeps producing the document it was issued with.
+The e-invoice is saved together with the invoice, so later changes never alter a document you already issued.
 
 ## Online withdrawal
 

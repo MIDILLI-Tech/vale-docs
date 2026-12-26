@@ -33,7 +33,7 @@ In **Custom** mode the method list is read from your own Stripe account (its def
 
 If Stripe cannot be reached yet, for example, before you have saved a secret key, a short default list is shown instead and a note under the list says so. Anything missing from the list can still be typed into the **Other method type** box using the exact Stripe `payment_method_types` value (for example `twint`).
 
-Ticking every listed method is equivalent to **Automatic**, so use **Custom** to narrow the list. The value is saved as a comma-separated list; **Automatic** saves an empty value and **Card only** saves `card`.
+Ticking every listed method is equivalent to **Automatic**, so use **Custom** to narrow the list.
 
 ::: warning METHOD AVAILABILITY
 Stripe only offers a method when your account country, the buyer's country and the order currency all support it **and** it is enabled in your Stripe Dashboard. Selecting a method your account cannot accept makes Stripe reject the payment at checkout. When unsure, keep **Automatic**.
@@ -56,6 +56,10 @@ Sandbox and Live each have their own webhook IDs. The ID must come from the same
 :::
 
 If a webhook already exists for your site, you don't need to create a new one, copy its ID from the dashboard list instead.
+
+::: tip AFTER A VALE UPDATE
+Compare the events of your existing PayPal and Stripe webhooks with the **Events** list in the settings panel and add any that are missing. New Vale versions may listen to more events, for example failed renewals.
+:::
 
 ::: tip
 All enabled gateways are offered at checkout, the **default** is simply pre-selected. Test the connection first (online providers), then enable, then optionally set as default.

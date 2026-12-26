@@ -28,7 +28,7 @@ Open **E-Commerce → Memberships** to see all plans with their status, then cre
 | Sort Order | Position of the plan card in the front-end list |
 | Active | Inactive plans are hidden from new signups |
 
-Deleting a plan does not cancel existing gateway subscriptions. Those continue until cancelled at the gateway or by the customer.
+A plan with running subscriptions cannot be deleted, because the payment provider would keep charging its members. Untick **Active** instead: the plan disappears for new customers and existing members keep it.
 
 ## Trials
 
@@ -54,12 +54,12 @@ Payments recorded through memberships appear in the normal [Orders](./orders) li
 
 ## Customer Self-Service
 
-Logged-in customers manage their own subscriptions from the [account area](./account): current plan, billing history, cancel/reactivate actions, and GDPR-safe account deletion that preserves order records.
+Logged-in customers manage their own subscriptions from the [account area](./account): current plan, billing history, cancel/reactivate actions, and GDPR-safe account deletion that preserves order records. Members who cancel in their account keep access until the end of the period they paid for, with Stripe and with PayPal.
 
 When **Settings → Legal & Compliance → Online cancellation button** is on, customers can also cancel without signing in: the public **Cancel contracts here** page takes the subscription order number and the order email, cancels the agreement the same way the account page does, and shows a printable confirmation plus an email. See [Legal & Compliance](../settings/compliance#online-cancellation-button).
 
 ::: tip SEE ALSO
 - [Settings](../settings/) → [Membership](../settings/membership): enable the feature, choose pages, configure gating messages.
-- [Automations](../marketing/automations): enroll members into welcome sequences via their plan tag.
+- [Automations](../marketing/automations): send an email sequence to new customers.
 - Developer reference: [Payment Gateways](../../developer/payment-gateways) for how the Stripe/PayPal webhooks drive this flow.
 :::

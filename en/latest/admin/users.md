@@ -13,8 +13,9 @@ Go to **Users** to see everyone with an account.
 A few safety rules to know:
 
 - You cannot delete or anonymize your own account.
-- Only a Super Admin can modify or delete another Super Admin account.
-- Deleting a user preserves their orders and anonymizes their comments.
+- Only a Super Admin can modify or delete another Super Admin account, and only administrators can change administrators or assign the **Admin** role.
+- Deleting a user does not delete their work: posts, pages and media move to **your** account, orders are preserved and comments are anonymized.
+- Deleting or anonymizing a user also cancels a running subscription, so nobody keeps paying for a closed account.
 
 ## Public author profiles
 

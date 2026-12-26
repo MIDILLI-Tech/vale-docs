@@ -27,12 +27,13 @@ npm run watch   # rebuild on change while editing themes or the admin UI
 | Script | Tool | Output |
 | --- | --- | --- |
 | `build:css` | Tailwind CLI, minified | `public/assets/build/app.css` |
-| `build:fonts-css` | Tailwind CLI, minified | `public/assets/build/fonts.css`, `fonts-display.css` |
+| `build:fonts-css` | Tailwind CLI, minified | `public/assets/build/fonts.css`, `fonts-display.css`, `fonts-alt.css`, `fonts-nova.css` |
 | `build:app-vendor` | esbuild, minified | `public/assets/build/app-vendor.js` |
 | `build:js` | esbuild, minified | `public/assets/build/app.js` |
 | `build:admin-vendor` | esbuild, minified | `public/assets/build/admin-vendor.js` |
 | `build:admin` | esbuild, minified | `public/assets/build/admin.js` |
 | `build:editor` | esbuild, minified | `public/assets/build/editor.js` |
+| `build:twig-editor` | esbuild, minified | `public/assets/build/twig-editor.js` |
 | `build:charts` | esbuild, minified | `public/assets/build/charts.js` |
 | `build:fonts` | `scripts/copy-fonts.js` | `public/assets/build/files/` |
 
@@ -48,6 +49,7 @@ npm run watch   # rebuild on change while editing themes or the admin UI
 | `resources/js/app-vendor.js` | Frontend vendor bundle |
 | `resources/js/admin.js`, `resources/js/admin-vendor.js` | Admin panel bundles (Alpine.js, collapse, Sortable.js) |
 | `resources/js/editor/index.js` | Rich-text editor bundle |
+| `resources/js/twig-editor.js` | Twig code editor bundle |
 | `resources/js/charts.js` | Chart.js bundle for order reports |
 | `tailwind.config.js` | Tailwind configuration (template paths, dark mode, plugins) |
 | `scripts/copy-fonts.js` | Copies font files from `node_modules` into the build directory |
@@ -59,11 +61,14 @@ public/assets/build/
 ├── app.css
 ├── fonts.css
 ├── fonts-display.css
+├── fonts-alt.css
+├── fonts-nova.css
 ├── app.js
 ├── app-vendor.js
 ├── admin.js
 ├── admin-vendor.js
 ├── editor.js
+├── twig-editor.js
 ├── charts.js
 └── files/          # Inter + Playfair Display woff2 files
 ```

@@ -152,7 +152,7 @@ final class FooPayGateway implements PaymentGatewayInterface
 | `verifyPayment(string)` | `array{status:string, transaction_id:string}` | Polls the provider and maps its status to one of: `paid`, `failed`, `cancelled`, `pending`. |
 | `handleWebhook(string, string)` | `?array{event:string, order_id?:string, status?:string, payment_id?:string}` | Decodes a raw webhook payload. Return `null` to ignore. |
 
-Optional extras (see StripeGateway for reference): `refundPayment()`, `createSubscription()`, `cancelSubscription()`, `retrieveCheckoutSession()`. Add them as needed. The admin refund panel already dispatches to gateway-specific methods via `performGatewayRefund()`.
+Optional extras (see StripeGateway for reference): `refundPayment()`, `createSubscription()`, `cancelSubscription()`, `retrieveCheckoutSession()`. Add them as needed. The admin refund panel already dispatches to gateway-specific methods via `performGatewayRefund()`. Recurring payments may need their own path: `PayPalGateway::refundAgreementPayment()` looks up the agreement payment that matches the order before refunding, and throws when there is none.
 
 ## Step 2: Register in `reference-data.php`
 

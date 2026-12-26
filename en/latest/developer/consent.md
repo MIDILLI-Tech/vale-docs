@@ -112,7 +112,7 @@ Without it the placeholder button stays a button and the embed never loads.
 
 ## Third-party comments
 
-Disqus, Giscus and Facebook comments never load on page open. The comments partial wraps the provider markup in a `<template data-vl-comments-template>` inside a `[data-vl-comments-gate]` card; the delegated listener clones the template into the page on click (scripts inserted that way execute) and calls `FB.XFBML.parse()` for Facebook.
+Disqus and Giscus comments never load on page open. The comments partial wraps the provider markup in a `<template data-vl-comments-template>` inside a `[data-vl-comments-gate]` card; the delegated listener clones the template into the page on click (scripts inserted that way execute).
 
 The gate lives in both `resources/views/partials/comments.twig` and `themes/nova/templates/partials/comments.twig` — a custom theme with its own comments partial needs the same markup to get the behaviour.
 

@@ -13,7 +13,7 @@ The **Enable user registration** global switch lives in **[Settings](./) → [Ge
 ## Registration Methods
 
 - **Email registration**: Allow users to register with email and password.
-  - **Send confirmation email**: When enabled, users must verify their email address before they can log in.
+  - **Send confirmation email**: When enabled, users must verify their email address before they can log in. The link is valid for 24 hours; signing in after that sends a new one.
 - **SSO registration**: Allow users to register using their social accounts.
 
 ### SSO Providers
@@ -36,6 +36,12 @@ A "Configured" badge appears next to each provider when both credentials are sav
 ## Login
 
 - **Enable SSO login**: Show social login buttons on the sign-in page. Uses the SSO providers selected for registration.
+
+## Passwords
+
+The same rules apply to registration, password reset and profile changes: at least 8 characters, with an uppercase letter, a lowercase letter, a number and a special character. Passwords longer than 72 characters are refused.
+
+After 10 wrong passwords for the same account within 15 minutes, further attempts from that connection are refused. A user who locked themselves out can wait 15 minutes and try again.
 
 ## Captcha
 

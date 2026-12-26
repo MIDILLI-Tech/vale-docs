@@ -7,6 +7,8 @@ Vale is designed with security as a top priority, implementing multiple layers o
 - **CSRF Protection**: Every non-GET request (POST, PUT, DELETE) requires a valid per-session CSRF token. Handled automatically by `CsrfMiddleware`. Tokens rotate on each request.
 - **Password Hashing**: bcrypt with cost factor 12.
 - **Rate Limiting**: Critical endpoints (login, form submissions, API requests, password reset, cron endpoint) are rate-limited per IP using a **file-based rate limiter**, so no Redis or external dependency is required. In addition, repeated error responses (404/405) are counted per IP so scanners are throttled with HTTP 429 (see [Scanner & Bot Protection](#scanner-bot-protection)).
+- **Per-account login limit**: `LoginUseCase` counts failed passwords per client IP **and** account (10 per 15 minutes). A successful login elsewhere does not reset it, so a valid account cannot be used to keep guessing another. Wrong second factors are counted per account.
+- **Password Policy**: `PasswordPolicy` is the single rule set for registration, reset and profile changes: minimum length (default 8), at most 72 bytes (bcrypt ignores the rest), upper- and lowercase letter, digit and special character.
 - **TOTP Replay Protection**: Each consumed TOTP timeslice is recorded per user (`users.totp_last_slice`); a captured code cannot be reused within its validity window. Recovery codes are consumed single-use and compared timing-safely.
 - **Download Tokens**: Digital download grant tokens are stored only as SHA-256 hashes, so a database dump no longer yields usable download URLs.
 - **Session Cookies**: `Secure`, `HttpOnly`, and `SameSite` flags are enabled by default (see [`SESSION_SECURE`](../env#session)).
@@ -122,9 +124,14 @@ Conventions used by the core routes:
 | Products | `products.list` | `products.create` / `products.edit` | `products.delete` |
 | Forms | None | `forms.manage` | `forms.manage` |
 | Newsletter | None | `newsletter.manage` | `newsletter.manage` |
+| Content types | `settings.view` | `settings.edit` | `settings.edit` |
+| Menus | `settings.view` | `settings.edit` | `settings.edit` |
 | Settings & system config | `settings.view` | `settings.edit` | None |
+| Mail logs, personal-data and site exports | `settings.edit` | `settings.edit` | `settings.edit` |
 | Cache/maintenance/cron | None | `system.cache` | None |
 | Themes & appearance | None | `system.themes` | None |
+
+List, create, edit and delete routes are guarded separately, so a role with only `products.edit` cannot delete. Bulk endpoints check the permission of the chosen action per request.
 
 When adding a new admin section, register it inside a guarded group rather than relying on panel access alone. Every non-dashboard route must carry its own permission check.
 

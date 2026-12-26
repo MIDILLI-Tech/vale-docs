@@ -37,4 +37,4 @@ The captcha category is not in the category list: it is offered automatically wh
 For all forms created via the Form Builder, you can enable a "Honeypot" field. This is a hidden field that bots typically fill out but humans cannot see. If the field is populated, the submission is silently ignored.
 
 ## Rate Limiting
-Vale automatically limits the number of form submissions and login attacks per IP address.
+Vale automatically limits the number of form submissions and login attempts per visitor. After 10 wrong passwords for one account, further attempts are refused for up to 15 minutes.

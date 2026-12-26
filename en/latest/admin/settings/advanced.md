@@ -49,13 +49,14 @@ Set up outgoing HTTP hooks to notify your external apps about site events. Reque
 | `order.status_changed` | Order status transition (any change) |
 | `post.created` | Post/page/CPT created (any status) |
 | `post.published` | Post first goes live |
-| `post.updated` | Existing published post saved |
+| `post.updated` | Existing post saved |
+| `post.deleted` | Post/page/CPT permanently deleted |
 | `product.created` | Product created |
 | `product.updated` | Product updated |
 | `product.deleted` | Product deleted |
 | `user.registered` | New user registered or created |
 | `form.submitted` | An external or internal form has been submitted |
-| `subscriber.created` | New newsletter subscriber added |
+| `subscriber.created` | New newsletter subscriber added, wherever they signed up (CSV imports excluded) |
 
 Each webhook supports a custom **secret** for payload signing, custom HTTP headers, and a **Test** button to verify the endpoint before going live.
 
