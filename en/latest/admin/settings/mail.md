@@ -115,6 +115,8 @@ When enabled, a copy of every email sent by the system is saved to a log file. T
 
 Both successful and failed emails are logged. Failed entries include the error message, making it easy to diagnose delivery issues.
 
+The secret part of personal links, for example in password reset emails, is replaced by `[hidden]`, so nobody can use a link from the log. The **Log** driver keeps full links in the file, but only Super Admins see them in the viewer.
+
 ### Viewing Logs
 
 Click the **View Logs** link next to the driver selector to open the mail log viewer.

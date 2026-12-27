@@ -113,7 +113,7 @@ Upload a JSON or ZIP file exported from another Vale instance.
 - A warning is shown for large datasets, recommending the terminal import instead (see [CLI Commands](../system/cli)).
 
 ::: warning
-Import will not overwrite existing records with the same slug/email, they will be skipped.
+Import will not overwrite existing records with the same slug/email, they will be skipped. Users with a role you may not assign yourself are imported as subscribers, and a warning is shown.
 :::
 
 ## Cleanup

@@ -14,7 +14,7 @@ All comments can be managed from the **Comments** panel. You can:
 - **Mark as Spam**: Hide the comment and move it to the **Spam** tab (restore it via **Approve** there or with bulk actions). Spam comments are not auto-deleted; you can remove them in bulk in **[Settings](../settings/) → [Maintenance](../settings/maintenance#cleanup)**.
 - **Delete**: Permanently remove the comment.
 
-Tabs at the top filter comments by status (**All**, **Pending**, **Approved**, **Spam**). The type filter lists every content type with comments enabled; product **Reviews** appear there too when the shop and product reviews are active. Replies are flagged with a "Reply to" line pointing at the parent comment.
+Tabs at the top filter comments by status (**All**, **Pending**, **Approved**, **Spam**). The type filter lists every content type with comments enabled; product **Reviews** appear there too when the shop and product reviews are active. You can moderate comments under every entry you are allowed to edit; authors manage the comments under their own posts, and product reviews need the right to edit products. Replies are flagged with a "Reply to" line pointing at the parent comment.
 
 ## Settings
 

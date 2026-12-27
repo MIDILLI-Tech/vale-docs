@@ -103,7 +103,7 @@ These options are available under **[Settings](../settings/) → [Content](../se
 | **WebP Conversion** | Automatically generate a WebP copy of uploaded images, including WebP size variants. Featured images and blog thumbnails are served as WebP whenever a rendition exists. See [Content Settings](../settings/content) → [Media](../settings/content#media). |
 | **Year/Month Folders** | Store uploads in `uploads/YYYY/MM/` directories. |
 | **Original Filename** | Keep the original filename instead of generating a hashed one. |
-| **Conflict Mode** | When a file with the same name exists: rename (suffix) or overwrite. |
+| **Conflict Mode** | When a file with the same name exists: rename (suffix) or overwrite. Overwriting a file somebody else uploaded needs the right to delete media; otherwise your file is saved under a new name. |
 
 
 ### How Thumbnails Are Stored

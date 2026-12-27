@@ -222,6 +222,8 @@ The editor renders tables with the active theme's border, header and spacing def
 
 Click the **`</>`** button in the toolbar to switch to HTML source mode. Edit the raw HTML directly and switch back to the visual editor at any time.
 
+Scripts are kept only when a Super Admin or a user who may change the settings saves the content. For everybody else, Vale removes scripts, forms and similar code on save. Formatting, tables, images and embedded videos stay.
+
 ::: warning NOTE
 Embed blocks (forms, carousel, product, newsletter, buttons, cards, hero, and similar) are stored in a special format in HTML mode. When you switch back, they are parsed into visual blocks. Avoid editing them directly. Broken markup may prevent the block from rendering.
 :::

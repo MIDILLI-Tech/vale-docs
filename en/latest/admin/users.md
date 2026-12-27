@@ -14,7 +14,7 @@ A few safety rules to know:
 
 - You cannot delete or anonymize your own account.
 - Only a Super Admin can modify or delete another Super Admin account, and only administrators can change administrators or assign the **Admin** role.
-- You can only assign a role whose permissions you hold yourself. The same applies to changing the password, email address or 2FA of someone else's account: with fewer permissions than that person, you can still edit their name or status, but not their sign-in details. Super Admins are not limited.
+- You can only assign a role whose permissions you hold yourself. The same applies to changing the password, email address, 2FA, role or status of someone else's account: with fewer permissions than that person, you can still edit their name and picture. Super Admins are not limited.
 - Deleting a user does not delete their work: posts, pages and media move to **your** account, orders are preserved and comments are anonymized.
 - Deleting or anonymizing a user also cancels all of their running subscriptions, so nobody keeps paying for a closed account.
 
@@ -68,7 +68,7 @@ System roles cannot be deleted, but, except for Super Admin, their permissions c
 Open **Users → Roles** to view every role and the full permission list grouped by area (Users, Content, Media, Shop, Forms, Newsletter, Settings, System, plus one group per custom content type).
 
 - Custom roles are fully supported: combine any permissions you need and assign the role from the user form.
-- You can only add permissions that you have yourself. Permissions a role already has can stay. Super Admins can grant everything.
+- You can only add, remove or delete permissions that you have yourself. Other permissions of a role stay as they are, and a role that has them cannot be deleted by you. Super Admins can grant everything.
 - Deleting a custom role immediately signs out users who held it.
 - When you change a role's permissions, affected users are signed out automatically so the new permissions take effect on their next login.
 
@@ -115,7 +115,7 @@ Go to **[Settings](./settings/) → [Registration](./settings/registration#two-f
 | **Enable 2FA for all users** | Makes 2FA available across the system. When off, all 2FA features are hidden. |
 | **Force 2FA for all users** | Requires every user to complete 2FA setup before using the site. Only visible when the above is on. |
 
-When 2FA is forced, users with pending setup are sent to the setup wizard no matter which page they open. Static files and sign-out stay accessible during setup.
+When 2FA is forced, users with pending setup are sent to the setup wizard no matter which page they open. Static files and sign-out stay accessible during setup. This also applies to people who are already signed in when you switch it on.
 
 ### Admin Workflow
 

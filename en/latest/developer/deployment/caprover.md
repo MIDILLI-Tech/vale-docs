@@ -110,7 +110,7 @@ Config files read their values via `env('KEY', <default>)` (see `config/app.php`
 
 ### Reverse proxy / rate limiting
 
-CapRover terminates TLS in its own Nginx and forwards requests to the app, so Vale sees the proxy's IP (`10.0.1.13` on the `captain-overlay-network`) rather than the visitor's. Set `TRUSTED_PROXIES` to `10.0.1.0/24` (add Cloudflare's ranges only if Cloudflare can hit the container directly). Without it, geolocation stores `NULL` country/city, all visitors share one IP, and rate limits / captcha remote IP are wrong. Validate with **Settings → Analytics → IP Geolocation** (`proxy_trusted: true`). See [Environment variables](../env#trusted-proxies).
+CapRover terminates TLS in its own Nginx and forwards requests to the app, so Vale sees the proxy's IP (`10.0.1.13` on the `captain-overlay-network`) rather than the visitor's. Set `TRUSTED_PROXIES` to `10.0.1.0/24` (add Cloudflare's ranges only if Cloudflare can hit the container directly). With Cloudflare in front of CapRover, also set `TRUST_CLOUDFLARE=1`. Without it, geolocation stores `NULL` country/city, all visitors share one IP, and rate limits / captcha remote IP are wrong. Validate with **Settings → Analytics → IP Geolocation** (`proxy_trusted: true`). See [Environment variables](../env#trusted-proxies).
 
 ### Ready-to-Copy (SQLite)
 

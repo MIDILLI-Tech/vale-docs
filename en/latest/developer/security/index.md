@@ -7,7 +7,7 @@ Vale is designed with security as a top priority, implementing multiple layers o
 - **CSRF Protection**: Every non-GET request (POST, PUT, DELETE) requires a valid per-session CSRF token. Handled automatically by `CsrfMiddleware`. Tokens rotate on each request.
 - **Password Hashing**: bcrypt with cost factor 12.
 - **Rate Limiting**: Critical endpoints (login, form submissions, API requests, password reset, cron endpoint) are rate-limited per IP using a **file-based rate limiter**, so no Redis or external dependency is required. In addition, repeated error responses (404/405) are counted per IP so scanners are throttled with HTTP 429 (see [Scanner & Bot Protection](#scanner-bot-protection)).
-- **Per-account login limit**: `LoginUseCase` counts failed passwords per client IP **and** account (10 per 15 minutes). A successful login elsewhere does not reset it, so a valid account cannot be used to keep guessing another. Wrong second factors are counted per account.
+- **Per-account login limit**: `LoginUseCase` counts failed passwords per client IP **and** account (10 per 15 minutes). A successful login elsewhere does not reset it, so a valid account cannot be used to keep guessing another. Wrong second factors are counted per account. After 50 failed passwords for one account from all addresses together, every address gets 2 attempts instead of 10 until the 15 minutes have passed. The account itself is never locked, so nobody can lock out its owner.
 - **Password Policy**: `PasswordPolicy` is the single rule set for registration, reset and profile changes: minimum length (default 8), at most 72 bytes (bcrypt ignores the rest), upper- and lowercase letter, digit and special character.
 - **TOTP Replay Protection**: Each consumed TOTP timeslice is recorded per user (`users.totp_last_slice`); a captured code cannot be reused within its validity window. Recovery codes are consumed single-use and compared timing-safely.
 - **Download Tokens**: Digital download grant tokens are stored only as SHA-256 hashes, so a database dump no longer yields usable download URLs.
@@ -106,8 +106,11 @@ Only the `super_admin` role bypasses permission checks. The `admin` role is seed
 `users.create`, `users.edit` and `roles.manage` cannot be used to gain further permissions. Every role except `super_admin` is limited to what the acting user holds:
 
 - **Assigning a role** requires every permission of that role, or having that same role. `admin` can only be assigned by `admin` and `super_admin`, and `super_admin` only by `super_admin`.
-- **Changing the password, email address or 2FA** of another account requires the right to assign every role that account has.
-- **Creating or editing a role** only accepts new permissions that the acting user holds. Permissions already on the role are kept.
+- **Changing the password, email address, 2FA or role** of another account, or deactivating it, requires the right to assign every role that account has.
+- **Creating, editing or deleting a role** only works for permissions that the acting user holds: they cannot be added and cannot be taken away. Other permissions already on the role are kept.
+- **Importing users** (**Settings → Maintenance**) follows the same rule. A role the acting user may not assign becomes `subscriber` and the result shows a warning. The CLI import is not limited.
+- **Comments** follow the rights on their entry: without `posts.edit_others` (or `cpt.<slug>.edit`) a user moderates only comments under their own entries. Comments on pages need `pages.edit`, product reviews need `products.edit`.
+- **Overwriting an uploaded file** of somebody else (Conflict Mode *Overwrite*) needs `media.delete`. Without it, the upload is saved under a new name.
 
 ### Guarding Routes
 
@@ -200,6 +203,10 @@ Configure each gateway's webhook secret in **Settings → E-commerce → Payment
 
 SSO providers only auto-link to an existing local account when they attest the email address is verified (e.g., Google's `email_verified`, GitHub's verified primary email from `/user/emails`). Unverified provider emails can create new accounts but never silently attach to an existing one. That prevents account takeover through unverified email claims.
 
+If the existing account never confirmed its address, linking replaces its password and ends its sessions, because the person who registered it may not own the address. An enabled second factor stays in place. A new account created with an unverified provider email works at once, but its address counts as unconfirmed until the owner opens the verification link.
+
+Data that is found only by email address needs a confirmed address: guest comments, form entries and withdrawal requests in the personal data export, and membership coupons limited to certain addresses.
+
 ## Update Integrity
 
 Every update package is verified with **Ed25519 digital signatures** before being applied. The verification chain:
@@ -218,6 +225,7 @@ All database interactions use **prepared statements via Doctrine DBAL**. Raw SQL
 ## XSS Prevention
 
 - **Twig auto-escaping**: All template variables are HTML-escaped by default. Raw output requires explicit `|raw` filter.
+- **Editor HTML**: Page, post, product and plan texts are printed as HTML. Only users with `settings.edit` (and super admins) can store scripts. For everybody else, `HtmlSanitizer` removes scripts, event handlers, Alpine attributes, forms and `javascript:` links on save. Text that was already stored and is not changed stays as it is. Controllers that save such a field use `UnfilteredHtmlTrait`.
 - **Content Security Policy**: Automatically sent by `SecurityHeadersMiddleware` on every response. Configured for Alpine.js compatibility (`unsafe-eval` + `unsafe-inline`). When building custom themes or plugins that load external scripts/styles, extend the CSP rules accordingly.
 
 ## CSV Export Escaping

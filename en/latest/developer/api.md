@@ -17,15 +17,15 @@ Authorization: Bearer YOUR_API_TOKEN
 
 Each token carries a comma-separated list of **abilities** (or `*` for everything). Abilities follow the `verb:resource` convention (e.g. `read:posts`, `write:products`, `delete:subscribers`). Endpoints below list the required ability.
 
-Abilities live on the **token**, not on the owner's role: a token holding `*` can write even when its owner is a subscriber. Scope tokens deliberately.
+Abilities live on the **token**, not on the owner's role: a token holding `*` can write everything. Scope tokens deliberately.
 
-A token is valid only while the account that created it is **active**. Deactivating a user disables every token they own on the next request, so you do not have to delete them one by one. The response is identical to an unknown or expired token:
+A token is valid only while the account that created it is **active** and may still create tokens (Super Admin, or a role with the `settings.edit` permission). Deactivating a user or taking that right away disables every token they own on the next request, so you do not have to delete them one by one. The response is identical to an unknown or expired token:
 
 ```json
 { "error": "Unauthorized", "message": "Invalid or expired token." }
 ```
 
-Changing a user's role or password does **not** revoke existing tokens. Delete the token (or deactivate the account) when access has to end.
+Tokens are **deleted** when a password is reset by email, by the emergency reset, by `user:reset-password`, or by an administrator. Changing your own password in the profile keeps them, so your integrations go on working. Delete a token when its access has to end.
 
 ## Endpoints
 
@@ -42,6 +42,8 @@ All API routes are prefixed with `/api/v1`.
 - `POST|PUT|DELETE /api/v1/pages[/{id}]`: Same operations for pages. (`write:pages` / `delete:pages`)
 
 The two resources are separate: `/posts` cannot change or delete a page (and the other way round), so a `write:posts` token never reaches your pages.
+
+**Members-only content**: `restricted` is `true` when a post or page is limited to members. Its `body` is `null` unless the token also holds `write:posts` / `write:pages`.
 
 **List filters** (`GET /api/v1/posts`, `GET /api/v1/pages`): `?status=` accepts a single status (`published`, `draft`, `scheduled`, `unlisted`, `expired`, `archived`, `trash`), a comma-separated combination (`?status=draft,scheduled`), or `all` (every status except `trash`). The default is `published`; an unknown value returns `422`. The applied filter is echoed as `meta.status`. Anything beyond `published` / `unlisted` (including `all`) requires the matching write ability (`write:posts` / `write:pages`); a read-only token gets `403`, so a `read:posts` integration only ever sees publicly readable content.
 

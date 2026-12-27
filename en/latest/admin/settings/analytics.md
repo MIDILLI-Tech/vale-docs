@@ -22,7 +22,7 @@ If every visit has an empty country, or all visitors seem to share one IP addres
 :::
 
 ::: tip FOR SYSADMINS
-Add the address of the proxy directly in front of Vale to `TRUSTED_PROXIES`. That is not always Cloudflare: with Nginx, Traefik, CapRover or Docker in between, it is that proxy's address. [Environment variables → Trusted proxies](../../developer/env#trusted-proxies) lists the value for each setup and how to verify it.
+Add the address of the proxy directly in front of Vale to `TRUSTED_PROXIES`. That is not always Cloudflare: with Nginx, Traefik, CapRover or Docker in between, it is that proxy's address. If the whole site runs behind Cloudflare, also set `TRUST_CLOUDFLARE=1`. [Environment variables → Trusted proxies](../../developer/env#trusted-proxies) lists the value for each setup and how to verify it.
 :::
 
 ::: tip CITY IS MISSING?

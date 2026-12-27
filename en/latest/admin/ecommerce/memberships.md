@@ -35,6 +35,7 @@ A plan with running subscriptions cannot be deleted, because the payment provide
 Each plan supports an optional trial:
 
 - **Trial Days**: length of the trial period; the customer is charged nothing (or the trial price) during it.
+- Each customer gets the trial of a plan once. Whoever subscribes again pays from the first day.
 - **Trial Price**: optional discounted first-period price instead of free.
 - **Trial Tag**: separate tag applied during the trial (e.g. `trial_member`) so you can target trialists differently.
 

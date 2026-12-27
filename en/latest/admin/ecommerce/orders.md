@@ -74,7 +74,13 @@ When a customer asks for a refund, the order detail page shows a **Refund Reques
 
 For online payments the money goes back through the payment provider the customer used. If the provider refuses, the order stays as it is and the reason appears at the top of the page. Bank transfers and other offline payments have to be paid back by you.
 
+Download links of the order are paused while a request is open. They work again when you reject it.
+
 **Subscription payments** made with Stripe or PayPal are refunded the same way. Vale refunds the payment that belongs to this order and cancels the membership; if it cannot find a matching payment, nothing is refunded and you see an error.
+
+## Paid Orders On Hold
+
+An order can be paid and still be **On Hold**. This happens when a customer pays an older, abandoned order whose coupon has been used up in the meantime. The order log then says that the coupon limit was exceeded. Decide yourself: complete the order at the discounted price, or refund it.
 
 ## Payment Links & Bank Transfer
 

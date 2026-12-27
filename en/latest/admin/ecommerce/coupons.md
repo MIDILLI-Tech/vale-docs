@@ -31,7 +31,7 @@ When creating or editing a coupon, you can configure:
 - **Discount Value**: The percentage or fixed amount to discount.
 - **Applies To**: Which items the discount covers: all eligible products, or only the cheapest / most expensive eligible product (one unit). See Discount Application Scope above.
 - **Minimum Order**: Optional minimum cart total required to use the coupon.
-- **Max Uses**: Optional limit on how many times the coupon can be used in total.
+- **Max Uses**: Optional limit on how many times the coupon can be used in total. For membership coupons, a use is reserved while a customer is paying, so the last use cannot go to two people. If they do not finish, it becomes free again after about 90 minutes (Stripe) or 3 hours (PayPal).
 - **Start Date**: Optional date and time when the coupon becomes active. Before this date, the coupon is not valid and shows as "Scheduled".
 - **Expiry Date**: Optional date and time when the coupon expires. After this date, the coupon is no longer valid and shows as "Expired".
 - **Enabled**: Toggle to enable or disable the coupon immediately. If a start date is set, the coupon will be scheduled automatically from that date.
@@ -39,7 +39,7 @@ When creating or editing a coupon, you can configure:
 - **Only Registered Users**: When enabled, only logged-in users can apply this coupon. Guests will see a message prompting them to sign in.
 - **Allowed / Blocked Categories**: Restrict the coupon to specific product categories.
 - **Allowed / Blocked Products**: Restrict the coupon to specific products, including individual variations (e.g. size or color options). See Product Variations below.
-- **Allowed Emails**: Restrict the coupon to specific email addresses (comma-separated). Leave empty for no restriction.
+- **Allowed Emails**: Restrict the coupon to specific email addresses (comma-separated). Leave empty for no restriction. For membership coupons, the customer must have confirmed the address.
 
 ## Product Variations
 
