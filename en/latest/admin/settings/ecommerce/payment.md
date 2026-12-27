@@ -17,6 +17,8 @@ To configure a gateway:
 1. Open its card, enter your API keys, and click **Save & Test Gateway**. A successful test saves the values and enables the provider automatically. (Bank Transfer needs no test, fill in the required bank details and click **Save**, then switch it on manually.)
 2. Optionally click **Set Default** to make it the pre-selected method at checkout. The button stays disabled until the provider is enabled.
 
+If you later change the API keys or another connection setting of an active provider, Vale switches it off and shows a notice, so customers never pay through an untested connection. Test it again and it comes back on. Changing only its label, webhook secret or payment methods keeps it active.
+
 The switch in a card header stays locked with a hint until the provider is tested (online gateways) or the required fields are filled in (Bank Transfer).
 
 ## Stripe Payment Methods

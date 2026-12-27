@@ -142,6 +142,8 @@ Users set up 2FA from **My Account → Security → Two-Factor Authentication**:
 2. **Verify**: Enter the 6-digit code from the app to confirm.
 3. **Confirmed**: A confirmation page shows **recovery codes** with a print button. Store them somewhere safe.
 
+To turn 2FA off again, users have to enter their current password.
+
 ### Recovery Codes
 
 - Each code can be used only once.

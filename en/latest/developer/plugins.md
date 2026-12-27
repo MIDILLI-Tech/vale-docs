@@ -205,12 +205,12 @@ The scanner recognizes these names, one capability each:
 |---|---|
 | `env` | `getenv()`, `putenv()`, `$_ENV`, `$_SERVER` |
 | `process` | `exec()`, `shell_exec()`, `system()`, `passthru()`, `proc_open()` and the other `proc_*` calls, `popen()`, `pcntl_exec()`, `pcntl_fork()`, backtick execution |
-| `code_execution` | `eval()`, `assert()` |
+| `code_execution` | `eval()`, `assert()`, `include`/`require` of anything but the plugin's own files (these also need `filesystem_read`) |
 | `filesystem_read` | `file_get_contents()`, `fopen()` (read modes), `fread()`, `file()`, `readfile()`, `scandir()`, `glob()`, `is_file()`, `is_dir()`, `file_exists()`, `filesize()`, `filemtime()`, `filectime()`, `parse_ini_file()` |
 | `filesystem_write` | `file_put_contents()`, `fwrite()`, `fputs()`, `unlink()`, `rmdir()`, `mkdir()`, `rename()`, `copy()`, `chmod()`, `chown()`, `touch()`, `fopen()` (write modes) |
 | `network` | `curl_init()` and the other curl functions, `fsockopen()`, `pfsockopen()`, `stream_socket_client()`, `dns_get_record()`, `gethostbyname()` |
 
-Five things to know:
+Six things to know:
 
 - **It is a name match, not a sandbox.** Every plugin source file (a bundled
   `vendor/` included) is tokenized, and an undeclared recognized name blocks
@@ -225,8 +225,7 @@ Five things to know:
   included), parenthesized expressions (`('sys' . 'tem')()`) and
   concatenations of string literals (`'sys' . 'tem'`, also inside `fopen()`
   modes) are classified; a name computed at runtime, a variable with several
-  assignments, `include`/`require`
-  (normal plugin behaviour) and database reads through DBAL are not. Files are
+  assignments and database reads through DBAL are not. Files are
   scanned beyond `*.php` (`.inc`, `.phtml`, `php3`–`php8`), and
   `SplFileObject`, `DirectoryIterator`, `SplFileInfo`, `hash_file()` and
   `stat()` count as `filesystem_read`. The arguments it reads are `fopen()`'s
@@ -235,6 +234,11 @@ Five things to know:
   mode needs both, and so does a mode it cannot resolve statically. Everything
   else is classified by name, so `file_get_contents('https://…')` needs
   `filesystem_read`, not `network`.
+- **Loading your own files is free.** `require __DIR__ . '/src/Helper.php'`
+  needs no capability as long as the path is a plain string and stays inside the
+  plugin, because that file is scanned too. A computed path, a path that leaves
+  the plugin folder or a file type the scan does not read needs `code_execution`
+  and `filesystem_read`.
 - **It cannot stop code that arrives later.** A plugin that declares `network`
   and `filesystem_write` can download PHP at runtime and `include` it: the scan
   runs at enable/install/update time and never sees that code. Treat a manifest
