@@ -101,6 +101,14 @@ The admin route stack applies three middleware layers in order:
 
 Only the `super_admin` role bypasses permission checks. The `admin` role is seeded with every permission but its capabilities live in the database and can be revoked from Users → Roles. The middleware will honour that immediately for new sessions.
 
+### Privilege Escalation Guards
+
+`users.create`, `users.edit` and `roles.manage` cannot be used to gain further permissions. Every role except `super_admin` is limited to what the acting user holds:
+
+- **Assigning a role** requires every permission of that role, or having that same role. `admin` can only be assigned by `admin` and `super_admin`, and `super_admin` only by `super_admin`.
+- **Changing the password, email address or 2FA** of another account requires the right to assign every role that account has.
+- **Creating or editing a role** only accepts new permissions that the acting user holds. Permissions already on the role are kept.
+
 ### Guarding Routes
 
 Permissions are attached to route groups in `routes/admin.php`. Any group accepts an array of slugs; holding **at least one** grants access:
